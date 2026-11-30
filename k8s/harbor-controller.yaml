@@ -1,0 +1,133 @@
+# BioTerm-Bench – Harbor controller Job on CERIT-SC (namespace cmm-bioit-ns).
+#
+# The controller pod runs `harbor`; every trial becomes its own sandbox pod,
+# created through k8s/harbor_k8s_env.py (label app=bioterm-harbor-sandbox).
+#
+# The pod talks to the Kubernetes API with YOUR Rancher user account, via a
+# kubeconfig mounted from a secret. Regular users cannot create a
+# ServiceAccount + Role on this cluster, so there is no service account.
+#
+# Phase 1 (now): the Job only sleeps; exec in and run everything by hand:
+#   kubectl create -f k8s/harbor-controller.yaml
+#   kubectl exec -it -n cmm-bioit-ns job/harbor-controller -- bash
+# Phase 2 (later): replace `sleep infinity` with the `harbor run ...` command.
+#
+# Use `kubectl create`, not `kubectl apply`: apply doubles the request size
+# (last-applied annotation) and large requests get dropped on some networks
+# between the workstation and Rancher.
+#
+# Create the secrets once before the first create:
+#   kubectl create secret generic einfra-token -n cmm-bioit-ns --from-literal=token='...'
+#   kubectl create secret generic harbor-kubeconfig -n cmm-bioit-ns \
+#       --from-file=config=$HOME/.kube/config
+#
+# The Rancher token in the kubeconfig expires. After downloading a fresh
+# kubeconfig, replace the secret (no pod restart needed; kubectl and Harbor
+# re-read the file on every start):
+#   kubectl create secret generic harbor-kubeconfig -n cmm-bioit-ns \
+#       --from-file=config=$HOME/.kube/config --dry-run=client -o yaml | kubectl replace -f -
+#
+# See k8s/README.md for setup inside the pod.
+
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: harbor-controller
+  namespace: cmm-bioit-ns
+spec:
+  backoffLimit: 0                    # no restart after a crash; continue with `harbor job resume`
+  ttlSecondsAfterFinished: 86400     # finished Job cleans itself up after a day
+  template:
+    metadata:
+      labels:
+        app: harbor-controller
+    spec:
+      restartPolicy: Never
+      # No serviceAccountName => the pod gets `default`, but its token is not
+      # mounted, so kubectl / the python client cannot pick it up instead of
+      # the mounted kubeconfig.
+      automountServiceAccountToken: false
+
+      securityContext:
+        fsGroup: 1000                   # lets uid 1000 read the mounted kubeconfig
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: main
+          image: python:3.12            # has git, curl, bash; uv/harbor/kubectl go to $HOME
+          command: ["sleep", "infinity"]
+          stdin: true
+          tty: true
+          workingDir: /mnt/data/ceitec_cfg/bioterm
+
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          resources:                    # Harbor only orchestrates; trials run in their own pods
+            limits:
+              cpu: "2"
+              memory: 4Gi
+
+          env:
+            - name: TZ
+              value: Europe/Prague
+            # Pods have no direct internet egress (pypi, github, astral…).
+            # Rancher API and e-INFRA services go direct via NO_PROXY; otherwise
+            # kubectl would route the Kubernetes API through the proxy.
+            - name: HTTPS_PROXY
+              value: "http://proxy.muni.cz:3128"
+            - name: HTTP_PROXY
+              value: "http://proxy.muni.cz:3128"
+            - name: https_proxy
+              value: "http://proxy.muni.cz:3128"
+            - name: http_proxy
+              value: "http://proxy.muni.cz:3128"
+            - name: NO_PROXY
+              value: "localhost,127.0.0.1,.e-infra.cz,.svc,.cluster.local"
+            - name: no_proxy
+              value: "localhost,127.0.0.1,.e-infra.cz,.svc,.cluster.local"
+            - name: HOME                # home on the PVC => installs survive pod restarts
+              value: /mnt/data/ceitec_cfg/bioterm/home
+            - name: PATH
+              value: /mnt/data/ceitec_cfg/bioterm/home/.local/bin:/mnt/data/ceitec_cfg/bioterm/home/bin:/usr/local/bin:/usr/bin:/bin
+            - name: PYTHONPATH          # harbor_k8s_env.py lives in the repo checkout
+              value: /mnt/data/ceitec_cfg/bioterm/BioTerm-Bench/k8s
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: KUBECONFIG          # kubectl and the python client use your account
+              value: /etc/kube/config
+            - name: OPENAI_API_KEY      # e-INFRA token
+              valueFrom:
+                secretKeyRef:
+                  name: einfra-token
+                  key: token
+                  optional: true        # pod starts without the secret (oracle runs)
+
+          volumeMounts:
+            - mountPath: /mnt/data/ceitec_cfg
+              name: cfg
+            - mountPath: /etc/kube
+              name: kubeconfig
+              readOnly: true
+
+      volumes:
+        - name: cfg
+          persistentVolumeClaim:
+            claimName: pvc-710000-ceitec
+        - name: kubeconfig
+          secret:
+            secretName: harbor-kubeconfig
+            defaultMode: 0440           # root:1000 (fsGroup), readable only by this container
+            items:
+              - key: config
+                path: config
