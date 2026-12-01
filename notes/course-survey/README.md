@@ -21,6 +21,16 @@ Columns:
   or "not checked" (page refused automated fetch, or not opened)
 - `cli_relevance`: subjective estimate of how close the course is to terminal
   bioinformatics work (high / medium / low); a prioritisation hint, not a fact
+- `homework` (checked 2026-12-01 from the landing page and 1–2 linked pages):
+  - `public`: graded assignments / problem sets whose statements are readable
+  - `exercises-only`: no graded homework, but hands-on exercises inside lessons
+    (typical for workshops)
+  - `restricted`: homework exists but sits behind an LMS or login
+  - `none found`, or `unknown` (page refused automated fetch or rendered empty)
+- `homework_url`: most direct link to the homework or exercise list
+- `homework_count`, `homework_type` (programming / command-line / mixed / ?),
+  `solutions_public`, `data_provided`: `?` means not visible on the pages read
+- `homework_notes`
 - `notes`
 
 Courses whose homework is behind an LMS (Canvas, Moodle, IS MU) are kept because
