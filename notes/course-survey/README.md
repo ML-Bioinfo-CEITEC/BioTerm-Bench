@@ -1,0 +1,27 @@
+# Survey of public bioinformatics courses
+
+`courses.csv` lists university (and a few institute) bioinformatics courses with
+public landing pages, collected 2026-12-01 by web search. It is the input to the
+next step: checking which courses publish homework or exercises that could
+seed new BioTerm-Bench tasks.
+
+Columns:
+
+- `id`: short slug, stable key for later steps
+- `course_name`, `course_code`, `institution`, `country`, `institution_type`
+- `level`: UG / G / workshop / MOOC / textbook
+- `edition`: most recent year or edition visible on the page
+- `landing_url`, `materials_url` (repo or materials page, when separate)
+- `materials_public`: yes / partial (some behind an LMS) / no / unknown
+- `format`, `topics`: from the landing page
+- `license`: exactly as stated; "none stated" means no license on the pages read,
+  which legally means all rights reserved
+- `license_source`: where on the page or repo the license was found
+- `license_check`: "page checked <date>" (page fetched), "search snippet only",
+  or "not checked" (page refused automated fetch, or not opened)
+- `cli_relevance`: subjective estimate of how close the course is to terminal
+  bioinformatics work (high / medium / low); a prioritisation hint, not a fact
+- `notes`
+
+Courses whose homework is behind an LMS (Canvas, Moodle, IS MU) are kept because
+older editions or instructor pages sometimes publish the same material.
