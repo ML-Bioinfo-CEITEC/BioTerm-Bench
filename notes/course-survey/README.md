@@ -19,6 +19,11 @@ Columns:
 - `license_source`: where on the page or repo the license was found
 - `license_check`: "page checked <date>" (page fetched), "search snippet only",
   or "not checked" (page refused automated fetch, or not opened)
+- `derivation`: `proceed` or `skip`. Only courses whose license was verified on
+  the page and allows derivatives proceed (CC BY, CC BY-SA, CC BY-NC-SA, CC0,
+  MIT, GPL). No license, an unverified license, or ND → `skip`.
+- `derivation_reason`: why, including conditions a derived task must meet
+  (e.g. NC-SA: non-commercial and shared under the same license)
 - `cli_relevance`: subjective estimate of how close the course is to terminal
   bioinformatics work (high / medium / low); a prioritisation hint, not a fact
 - `homework` (checked 2026-12-01 from the landing page and 1–2 linked pages):
@@ -32,6 +37,16 @@ Columns:
   `solutions_public`, `data_provided`: `?` means not visible on the pages read
 - `homework_notes`
 - `notes`
+
+## `homeworks/`
+
+One csv per `proceed` course (`<id>.csv`), one row per homework, problem set,
+lab or workshop practical: `item_id`, `title`, `kind`, `url`, `source_format`,
+`topic`, `knowledge_tested`, `tools`, `languages`, `input_data`,
+`solutions_public`, `cli_suitable` (could it be done in a terminal and checked
+from output files: yes / partial / no), `notes`. Descriptions are summaries, not
+copies of the problem text. `unimelb-comp90016.csv` is header-only: its
+assessments are only on the university LMS.
 
 Courses whose homework is behind an LMS (Canvas, Moodle, IS MU) are kept because
 older editions or instructor pages sometimes publish the same material.
