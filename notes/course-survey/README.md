@@ -38,15 +38,16 @@ Columns:
 - `homework_notes`
 - `notes`
 
-## `homeworks/`
+## `homeworks.csv`
 
-One csv per `proceed` course (`<id>.csv`), one row per homework, problem set,
-lab or workshop practical: `item_id`, `title`, `kind`, `url`, `source_format`,
+All homework of the `proceed` courses in one file, one row per homework,
+problem set, lab or workshop practical. `course_id` joins to `courses.csv`
+(`id`); `(course_id, item_id)` is unique. Columns: `item_id`, `title`, `kind`, `url`, `source_format`,
 `topic`, `knowledge_tested`, `tools`, `languages`, `input_data`,
 `solutions_public`, `cli_suitable` (could it be done in a terminal and checked
 from output files: yes / partial / no), `notes`. Descriptions are summaries, not
-copies of the problem text. `unimelb-comp90016.csv` is header-only: its
-assessments are only on the university LMS.
+copies of the problem text. `unimelb-comp90016` has no rows: its assessments
+are only on the university LMS.
 
 Courses whose homework is behind an LMS (Canvas, Moodle, IS MU) are kept because
 older editions or instructor pages sometimes publish the same material.
