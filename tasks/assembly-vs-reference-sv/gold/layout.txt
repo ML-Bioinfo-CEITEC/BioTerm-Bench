@@ -1,0 +1,1 @@
+{'rotation': 166183, 'origin_contig': 6, 'flipped': [2, 5]}

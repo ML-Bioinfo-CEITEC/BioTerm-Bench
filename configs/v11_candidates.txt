@@ -1,0 +1,3 @@
+# v1.1 candidates derived from course homework (notes/course-survey/task-proposals.md)
+assembly-vs-reference-sv
+kmer-genome-profile
