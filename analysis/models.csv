@@ -19,40 +19,40 @@ qwen3.5-27b,Qwen3.5-27B,Alibaba,2026-02-25,openrouter,27,27,medium,hf-router,ove
 qwen3.5-35b-a3b,Qwen3.5-35B-A3B,Alibaba,2026-02-25,openrouter,35,3,medium,hf-router,overnight,included,hfr-qwen-qwen3-5-35b-a3b-deepinfra-k1-20261211,
 qwen3.5-9b,Qwen3.5-9B,Alibaba,2026-03-10,openrouter,9.7,9.7,small,hf-router,overnight,included,hfr-qwen-qwen3-5-9b-deepinfra-k1-20261211,
 gemma-4-31b,Gemma 4 31B,Google,2026-04-02,openrouter,31,31,medium,hf-router,overnight,included,hfr-google-gemma-4-31b-it-deepinfra-k1-20261211,
-gemma-4-einfra,Gemma 4 (eInfra),Google,2026-04-02,assumed-31b,31,31,medium,einfra,kuba,included,kuba-gemma4-k4;einfra-gemma4-k4-v11new,"eInfra alias gemma4; variant not confirmed (assumed 31B) - check with Kuba"
+gemma-4-einfra,Gemma 4 (eInfra),Google,2026-04-02,assumed-31b,31,31,medium,einfra,kuba,included,kuba-gemma4-k4;einfra-gemma4-k4-v11new,eInfra alias gemma4; variant not confirmed (assumed 31B) - check with Kuba
 gemma-4-26b-a4b,Gemma 4 26B-A4B,Google,2026-04-03,openrouter,26,4,medium,hf-router,overnight,included,hfr-google-gemma-4-26b-a4b-it-deepinfra-k1-20261211,
 qwen3.6-27b,Qwen3.6-27B,Alibaba,2026-04-27,openrouter,27,27,medium,hf-router,overnight,included,hfr-qwen-qwen3-6-27b-deepinfra-k1-20261211,
 qwen3.6-35b-a3b,Qwen3.6-35B-A3B,Alibaba,2026-04-27,openrouter,35,3,medium,hf-router,overnight,included,hfr-qwen-qwen3-6-35b-a3b-deepinfra-k1-20261211,
-gemma-4-12b,Gemma 4 12B,Google,2026-05-23,hf-repo,12,12,small,hf-endpoint,phase4,included,hf-gemma-4-12b-it-k1-20261213,"added 2026-12-13 to separate age from size; self-hosted vLLM A100"
+gemma-4-12b,Gemma 4 12B,Google,2026-05-23,hf-repo,12,12,small,hf-endpoint,phase4,included,hf-gemma-4-12b-it-k1-20261213,added 2026-12-13 to separate age from size; self-hosted vLLM A100
 muse-glimmer-30b,Muse Glimmer 30B,Meta,2026-08-09,openrouter,30,30,medium,openrouter,anna,included,or-meta-muse-glimmer-30b-k4;or-meta-muse-glimmer-30b-k4-v11new,
-nemotron-3.5-lightning,Nemotron 3.5 Lightning 30B-A3B,NVIDIA,2026-08-11,openrouter,30,3,medium,hf-router,overnight,included,hfr-nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16-deepinfra-k1-20261211,"DeepInfra for base run; CoreWeave for fills and attempt 2 (DeepInfra dropped it)"
+nemotron-3.5-lightning,Nemotron 3.5 Lightning 30B-A3B,NVIDIA,2026-08-11,openrouter,30,3,medium,hf-router,overnight,included,hfr-nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16-deepinfra-k1-20261211,DeepInfra for base run; CoreWeave for fills and attempt 2 (DeepInfra dropped it)
 qwen3.8-27b-or,Qwen3.8-27B (OpenRouter),Alibaba,2026-08-14,openrouter,27,27,medium,openrouter,anna,included,or-qwen-qwen3-8-27b-k4;or-qwen-qwen3-8-27b-k4-v11new,
 qwen3.8-27b-einfra,Qwen3.8-27B (eInfra),Alibaba,2026-08-14,openrouter,27,27,medium,einfra,kuba,included,kuba-qwen3-8-27b-k4;einfra-qwen3-8-27b-k4-v11new,same weights as qwen3.8-27b-or; second route
 glm-5.3,GLM-5.3,Z.ai,2026-08-18,openrouter,,,large,einfra,kuba,included,kuba-glm-5-3-k4;einfra-glm-5-3-k4-v11new,size not public here - check
 glm-5.3-flash,GLM-5.3-Flash,Z.ai,2026-08-26,openrouter,,,large,einfra,kuba,included,kuba-glm-5-3-flash-k4;einfra-glm-5-3-flash-k4-v11new,size not public here - check
-qwen3.8-flash-next,Qwen3.8-Flash-Next,Alibaba,2026-08-26,openrouter-proxy,,,large,einfra,kuba,included,kuba-qwen3-8-flash-next-k4;einfra-qwen3-8-flash-next-k4-v11new,"date = OpenRouter qwen3.8-flash listing (proxy); size unknown - check"
+qwen3.8-flash-next,Qwen3.8-Flash-Next,Alibaba,2026-08-26,openrouter-proxy,,,large,einfra,kuba,included,kuba-qwen3-8-flash-next-k4;einfra-qwen3-8-flash-next-k4-v11new,date = OpenRouter qwen3.8-flash listing (proxy); size unknown - check
 granite-4.2-8b,Granite 4.2 8B,IBM,2026-08-31,openrouter,8.8,8.8,small,hf-router,overnight,included,hfr-ibm-granite-granite-4-2-8b-coreweave-k1-20261211,
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,DeepSeek,2026-09-10,openrouter,,,large,einfra,kuba,included,kuba-dsv41flash-k4;einfra-deepseek-v4-1-flash-k4-v11new,size not public here - check
 kimi-k3.1-pro,Kimi K3.1 Pro,Moonshot,2026-10-23,openrouter,,,large,einfra,kuba,included,kuba-kimi-k3-1-pro-k4;einfra-kimi-k3-1-pro-k4-v11new,
 inkling-2-mini,Inkling 2 Mini,Thinking Machines,2026-11-21,openrouter,26.4,3.4,medium,openrouter,anna,included,or-thinkingmachines-inkling-2-mini-k4;or-thinkingmachines-inkling-2-mini-k4-v11new,
 daisyrose-27b,DaisyRose-27B,RadixArk,2026-11-21,openrouter,27,27,medium,hf-router,overnight,included,hfr-radixark-daisyrose-27b-deepinfra-k1-20261211,RL fine-tune of Qwen3.8-27B
 ergo,Ergo,Amazon,2026-12-01,openrouter,,,large,einfra,kuba,included,kuba-ergo-k4;einfra-ergo-k4-v11new,
-flint-v1.1,Flint v1.1,Recursive,2026-12-02,openrouter,39.8,2.5,medium,hf-endpoint,phase2,included,hf-flint-v1.1-k1-20261212,"self-hosted SGLang kit on HF H200; replaces Anna's free-tier OpenRouter run"
+flint-v1.1,Flint v1.1,Recursive,2026-12-02,openrouter,39.8,2.5,medium,hf-endpoint,phase2,included,hf-flint-v1.1-k1-20261212,self-hosted SGLang kit on HF H200; replaces Anna's free-tier OpenRouter run
 qwen4-35b-a3b,Qwen4-35B-A3B,Alibaba,2026-12-04,openrouter,35,3,medium,openrouter,anna,included,or-qwen-qwen4-35b-a3b-k4;or-qwen-qwen4-35b-a3b-k4-v11new,
 mistral-medium-3.5,Mistral Medium 3.5,Mistral,,unknown,,,large,einfra,kuba,included,kuba-mistral-medium-3-5-k4,"52 tasks only: eInfra endpoint down 2026-12-12 (new-task job invalid, renamed invalid-*)"
 qwen2.5-72b,Qwen2.5-72B-Instruct,Alibaba,2024-09-19,hf-repo,72.7,72.7,large,hf-router,phase4,included,hfr-qwen-qwen2-5-72b-instruct-deepinfra-k1-20261213,"added 2026-12-13 (older large); DeepInfra 32k ctx, max_tokens 8192; context overflow counted as fail"
 llama-3.3-70b,Llama 3.3 70B,Meta,2024-12-06,hf-repo,70.6,70.6,large,hf-router,phase4,included,hfr-meta-llama-llama-3-3-70b-instruct-deepinfra-k1-20261213,added 2026-12-13 (older large)
 deepseek-v3,DeepSeek-V3,DeepSeek,2024-12-26,hf-repo,671,37,large,hf-router,phase4,included,hfr-deepseek-ai-deepseek-v3-deepinfra-k1-20261213,added 2026-12-13 (older large)
-gemma-4-e4b,Gemma 4 E4B,Google,2026-03-02,hf-repo,8,4,small,hf-endpoint,phase5,experimental,hf-gemma-4-e4b-it-k1-20261213,"phase 5 experiment; inclusion decided later"
-qwen3.5-4b,Qwen3.5-4B,Alibaba,2026-02-27,hf-repo,4.7,4.7,small,hf-endpoint,phase5,experimental,hf-qwen3.5-4b-k1-20261213,"phase 5 experiment; inclusion decided later"
-nemotron-3-nano-4b,Nemotron 3 Nano 4B,NVIDIA,2026-03-07,hf-repo,4,4,small,hf-endpoint,phase5,experimental,hf-nemotron-3-nano-4b-k1-20261213,"phase 5 experiment; inclusion decided later"
+gemma-4-e4b,Gemma 4 E4B,Google,2026-03-02,hf-repo,8,4,small,hf-endpoint,phase5,included,hf-gemma-4-e4b-it-k1-20261213,"added 2026-12-13 (phase 5, recent small); complete within budget"
+qwen3.5-4b,Qwen3.5-4B,Alibaba,2026-02-27,hf-repo,4.7,4.7,small,hf-endpoint,phase5,excluded-budget,hf-qwen3.5-4b-k1-20261213,"phase 5: stopped by the $5 GPU wall-clock cap at 52/55 tasks (0.40); excluded under the budget rule like Qwen3-4B/8B (decision 2026-12-13, no top-up runs)"
+nemotron-3-nano-4b,Nemotron 3 Nano 4B,NVIDIA,2026-03-07,hf-repo,4,4,small,hf-endpoint,phase5,excluded-serving,hf-nemotron-3-nano-4b-k1-20261213,"phase 5: 0.09 but 43/55 trials had agent parse errors (reasoning leaked into the answer; no vLLM reasoning parser configured) vs 28/55 for the other 4B models; serving artefact, excluded (decision 2026-12-13)"
 qwen3-4b-instruct-2507,Qwen3-4B-Instruct-2507,Alibaba,2025-08-05,hf-repo,4,4,small,hf-endpoint,overnight,excluded-budget,hf-qwen3-4b-instruct-2507-k1-20261211,stopped by budget guard (wall-clock cap)
 qwen3-8b,Qwen3-8B,Alibaba,2025-04-27,hf-repo,8.2,8.2,small,hf-endpoint,overnight,excluded-budget,hf-qwen3-8b-k1-20261211,stopped by budget guard (wall-clock cap)
 ministral-3b,Ministral 3B (2512),Mistral,2025-12-02,openrouter,3,3,small,openrouter,overnight,excluded-budget,or-mistralai-ministral-3b-2512-k1-20261211,stopped by budget guard (73M input tokens)
 ministral-8b,Ministral 8B (2512),Mistral,2025-12-02,openrouter,8.9,8.9,small,openrouter,overnight,excluded-budget,or-mistralai-ministral-8b-2512-k1-20261211,stopped by budget guard
 ministral-14b,Ministral 14B (2512),Mistral,2025-12-02,openrouter,13.9,13.9,small,openrouter,overnight,excluded-budget,or-mistralai-ministral-14b-2512-k1-20261211,stopped by budget guard
 llama-4-scout,Llama 4 Scout 17B-16E,Meta,2025-04-05,hf-repo,109,17,large,hf-router,phase4,excluded-budget,hfr-meta-llama-llama-4-scout-17b-16e-instruct-deepinfra-k1-20261213,"stopped by budget guard (58M input tokens, 0/47 passed)"
-flint-v1.1-free,Flint v1.1 (OpenRouter free),Recursive,2026-12-02,openrouter,39.8,2.5,medium,openrouter,anna,excluded-route,or-recursive-flint-v1-1-free-k4,"free tier: 109/208 RateLimitError; replaced by flint-v1.1"
-qwen3-32b-or,Qwen3-32B (OpenRouter),Alibaba,2025-04-28,openrouter,32.8,32.8,medium,openrouter,overnight,excluded-route,or-qwen-qwen3-32b-k1-20261211,"24/52 RateLimitError; replaced by qwen3-32b (HF router)"
+flint-v1.1-free,Flint v1.1 (OpenRouter free),Recursive,2026-12-02,openrouter,39.8,2.5,medium,openrouter,anna,excluded-route,or-recursive-flint-v1-1-free-k4,free tier: 109/208 RateLimitError; replaced by flint-v1.1
+qwen3-32b-or,Qwen3-32B (OpenRouter),Alibaba,2025-04-28,openrouter,32.8,32.8,medium,openrouter,overnight,excluded-route,or-qwen-qwen3-32b-k1-20261211,24/52 RateLimitError; replaced by qwen3-32b (HF router)
 inkling-2-mini-laptop,Inkling 2 Mini (laptop 4-bit),Thinking Machines,2026-11-21,openrouter,26.4,3.4,medium,laptop-ollama,laptop,laptop,laptop-local-inkling-2-mini-v11new;laptop-local-inkling-2-mini-52,"Ollama Unsloth UD-Q4_K_M, 32k ctx, Apple M4 32 GB; standard time limits"
-inkling-2-mini-laptop-t60,"Inkling 2 Mini (laptop 4-bit, 60 min)",Thinking Machines,2026-11-21,openrouter,26.4,3.4,medium,laptop-ollama,laptop,laptop,laptop-local-inkling-2-mini-t60-1200,"re-run of failed tasks with 60-min agent limit; stopped after 2 of 13 (battery)"
+inkling-2-mini-laptop-t60,"Inkling 2 Mini (laptop 4-bit, 60 min)",Thinking Machines,2026-11-21,openrouter,26.4,3.4,medium,laptop-ollama,laptop,laptop,laptop-local-inkling-2-mini-t60-1200,re-run of failed tasks with 60-min agent limit; stopped after 2 of 13 (battery)

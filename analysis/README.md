@@ -1,4 +1,4 @@
-# BioTerm-Bench v1.1: analysis package (state 2026-12-13 ~13:30)
+# BioTerm-Bench v1.1: analysis package (state 2026-12-13 ~21:45, final model set)
 
 Everything needed to reproduce the draft figures and numbers from raw Harbor trial folders.
 
@@ -7,7 +7,7 @@ Everything needed to reproduce the draft figures and numbers from raw Harbor tri
 ```bash
 python3 scripts/analysis/build_matrix.py                    # results_per_model/* + models.csv -> tables
 uv run --with numpy,scipy,pandas,matplotlib,statsmodels,tabulate python scripts/analysis/analyze.py
-#   add --include-experimental to include the phase-5 small models (Gemma 4 E4B, Qwen3.5-4B, Nemotron 3 Nano 4B)
+#   (--include-experimental is kept for future experimental rows; none are marked experimental now)
 ```
 
 New cluster jobs are first copied with `bash scripts/cluster/sync_results.sh`; it copies finished jobs and adds the
@@ -35,26 +35,27 @@ timing block. Jobs stopped by a cap have no `finished_at`; copy those by name wi
 - **Infrastructure errors are not attempts:** environment start timeout, pod/runtime errors, rate limits, cancellations, provider 5xx/4xx. They were re-run as separate "fill" jobs until every model covered (almost) all 55 tasks.
 - **Several job folders per model are merged:** base, `-fill-v11`, `-fill-v11b`, `-fill-v11c`, `-a2` (attempt 2), `-v11new` (the 3 new tasks for Anna/Kuba models).
 - **Excluded from the statistics:**
-  - **Budget-guard stops** (`status=excluded-budget`): Qwen3-4B-Instruct-2507, Qwen3-8B, Ministral 3B/8B/14B, Llama 4 Scout. The paper must name them.
+  - **Budget-guard stops** (`status=excluded-budget`): Qwen3-4B-Instruct-2507, Qwen3-8B, Qwen3.5-4B, Ministral 3B/8B/14B, Llama 4 Scout. The paper must name them.
+  - **Serving artefact** (`excluded-serving`): Nemotron 3 Nano 4B (43/55 trials with agent parse errors; no vLLM reasoning parser).
   - **Replaced routes** (`excluded-route`): Flint v1.1 OpenRouter free tier (rate limits), replaced by self-hosted Flint; Qwen3-32B OpenRouter (rate limits), replaced by the HF-router run.
   - **Laptop runs** (`laptop`), compared separately (see below).
   - **Phase-5 small models** (`experimental`), until Petr decides.
 
 ## Headline numbers (included models, 2026-12-13)
 
-44 models, 5,360 counted trials. Breakdown:
+45 models, 5,415 counted trials. Breakdown:
 - Kuba's 10 eInfra models and Anna's 4 OpenRouter models: k = 4.
 - 11 stronger overnight models + Flint: k ≈ 2.
 - The rest: k = 1.
 
 Mistral Medium 3.5 has 52 tasks only: eInfra was down when the new tasks ran.
 
-Among the 37 models with a known size, release date and log2(size) are almost uncorrelated (Spearman −0.06). That is the reason the older large models (Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3) and Gemma 4 12B were added.
+Among the 38 models with a known size, release date and log2(size) are almost uncorrelated (Spearman −0.07). That is the reason the older large models (Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3) and Gemma 4 12B were added.
 
 | Analysis | Release date (per year) | Size (per doubling of total params) |
 |---|---|---|
-| Model-level OLS on empirical logit (n = 37, HC3) | +3.16 logit, SE 0.22 | +0.45, SE 0.09 (R² 0.88) |
-| Trial-level Bayesian binomial GLMM, random task + model | +4.5 logit, posterior SD 0.11 | +0.66, SD 0.05 |
+| Model-level OLS on empirical logit (n = 38, HC3) | +3.17 logit, SE 0.23 | +0.52, SE 0.15 (R² 0.87) |
+| Trial-level Bayesian binomial GLMM, random task + model | +4.5 logit, posterior SD 0.11 | +0.77, SD 0.05 |
 
 - Size alone explains nothing (R² 0.00), because the old models are large and the new ones mid-size.
 - **Conclusion:** release date dominates; at a fixed date, larger is better.

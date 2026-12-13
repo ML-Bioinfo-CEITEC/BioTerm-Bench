@@ -276,3 +276,32 @@
   (phase 5 runs the 3 models in parallel on purpose).
 - Gemma 4 E4B smoke OK 12:52 (endpoint was slow to start, ~6 min). Nemotron 3 Nano 4B done 13:23: 5/55 (0.09). Running:
   Gemma 4 E4B 3/25 (0.12), Qwen3.5-4B 7/16 (0.44).
+
+## 14:23 hourly check (phase 5)
+- Healthy: controller Running, pods ≤4 min, one endpoint (bt-qwen3-5-4b, still running its job): expected.
+- Phase 5: Gemma 4 E4B done 13:55, 7/55 (0.13); Nemotron 3 Nano 4B done, 5/55 (0.09); Qwen3.5-4B running, 16/41 (0.39).
+- PR ML-Bioinfo-CEITEC/BioTerm-Bench#3 merged 13:07 (v1.1 tasks, run scripts, analysis, notes).
+
+## 15:23 hourly check
+- PHASE5 DONE 14:56. Cluster idle (only the controller pod), no HF endpoints: nothing left running, no leaks.
+- **Flag:** Qwen3.5-4B hit its $5 / 2 h wall-clock cap (BUDGET_EXCEEDED) at 52/55 scored, 21 passed (0.40). Under the
+  budget rule it would be excluded; it is an experimental phase-5 model anyway, so Petr decides (3 tasks missing).
+- Phase-5 summary: Gemma 4 E4B 0.13, Nemotron 3 Nano 4B 0.09, Qwen3.5-4B 0.40 (capped). Not yet synced to results_per_model.
+
+## 16:23 hourly check
+- Idle: only the controller pod, no harbor processes, no HF endpoints. Nothing running; nothing to fix.
+
+## 17:23 hourly check
+- Still idle: controller pod only, no HF endpoints.
+
+## 18:23 hourly check
+- Still idle: controller pod only, no HF endpoints.
+
+## 19:23 hourly check
+- Still idle: controller pod only, no HF endpoints.
+
+## 20:23 hourly check
+- Still idle: controller pod only, no HF endpoints.
+
+## 21:23 hourly check
+- Still idle: controller pod only (endpoints checked 21:08: none).
