@@ -24,7 +24,9 @@ def configured_names(path: Path) -> list[str]:
 
 def checksum_directory(path: Path) -> str:
     digest = hashlib.sha256()
-    for item in sorted(p for p in path.rglob("*") if p.is_file()):
+    # skip Python bytecode caches: they are never committed and made the manifest checkout-dependent
+    for item in sorted(p for p in path.rglob("*")
+                       if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"):
         digest.update(item.relative_to(path).as_posix().encode())
         digest.update(b"\0")
         digest.update(item.read_bytes())
