@@ -33,7 +33,7 @@ numeric comes from `analysis/` (see `analysis/README.md`). **Do not copy numbers
 
 ## 3. Model panel and how it was run
 
-The full list is in `analysis/models.csv`: 44 included models, plus excluded, laptop and experimental rows, each with status and notes.
+The full list is in `analysis/models.csv`: 45 included models, plus excluded and laptop rows, each with status and notes.
 
 | Origin | Models | Route | Attempts per task | When |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ The full list is in `analysis/models.csv`: 44 included models, plus excluded, la
 | Overnight panel (Petr) | 26 ≤ 40B models released Jul 2024 – Nov 2026 | HF router (pay per token), OpenRouter, or our own HF Inference Endpoints (vLLM) | 1, or ≈ 2 for the 11 stronger ones | Dec 11–13 |
 | Flint v1.1 | 40B / 2.5B active MoE | Self-hosted with the vendor's SGLang kit on an HF H200 endpoint | ≈ 2 | Dec 12–13 |
 | Phase 4 (age vs size) | Gemma 4 12B (recent small); Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3 (older large) | HF endpoint / HF router | 1 | Dec 13 |
-| Phase 5 (experimental) | Gemma 4 E4B, Qwen3.5-4B, Nemotron 3 Nano 4B | HF endpoints | 1 | Dec 13, running; Petr decides on inclusion |
+| Phase 5 (recent small) | Gemma 4 E4B (included); Qwen3.5-4B and Nemotron 3 Nano 4B (excluded, see §6) | HF endpoints | 1 | Dec 13 |
 
 All task containers ran on the CERIT-SC Kubernetes cluster (namespace `simecek-ns`, about 9 concurrent task pods).
 Operational logs:
@@ -61,7 +61,7 @@ Scripts are in `scripts/cluster/`: `overnight.sh`, `phase2.sh` … `phase5.sh`, 
    - self-hosted endpoints: a wall-clock cap = budget / GPU $/h.
 
    Models stopped by the guard are **excluded and named**:
-   - Qwen3-4B-Instruct-2507 and Qwen3-8B (wall-clock);
+   - Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B (wall-clock; Qwen3.5-4B at 52/55 tasks);
    - Ministral 3B, 8B and 14B (runaway contexts; Ministral 3B used 73M input tokens);
    - Llama 4 Scout (58M input tokens, 0/47 passed).
 2. **Exception, approved by Petr:** Mistral Small 3.1 got ~$22 in total to complete all 55 tasks.
@@ -91,11 +91,11 @@ Scripts are in `scripts/cluster/`: `overnight.sh`, `phase2.sh` … `phase5.sh`, 
     the small ones are lowest.
   - gpt-oss-120b (Aug 2025) is 0.56.
 - **Date vs size:**
-  - Release date and log2(size) are nearly uncorrelated in the panel (Spearman −0.06), because older large models
+  - Release date and log2(size) are nearly uncorrelated in the panel (Spearman −0.07), because older large models
     were added deliberately.
-  - Model-level OLS on empirical logit (n = 37): release date +3.2 logit per year (SE 0.22); size +0.45 per doubling
-    (SE 0.09); R² 0.88. Size alone: R² 0.00.
-  - Trial-level Bayesian GLMM with random task + model: +4.5 logit per year; +0.66 per doubling.
+  - Model-level OLS on empirical logit (n = 38): release date +3.17 logit per year (SE 0.23); size +0.52 per doubling
+    (SE 0.15); R² 0.87. Size alone: R² 0.00.
+  - Trial-level Bayesian GLMM with random task + model: +4.5 logit per year; +0.77 per doubling.
   - **Conclusion:** the improvement is driven by newer models, not bigger ones. At a fixed date, larger still helps
     moderately.
 - **Small recent models:**
@@ -103,7 +103,7 @@ Scripts are in `scripts/cluster/`: `overnight.sh`, `phase2.sh` … `phase5.sh`, 
   - Gemma 4 12B (May 2026) 0.55.
   - Qwen3.5-9B (Mar 2026) 0.50.
   - Old small models are 0.00–0.05.
-  - Phase-5 4B models are pending.
+  - Gemma 4 E4B (Mar 2026, 8B total / ~4B effective) 0.13.
 - **IRT (2PL, binomial MML):** Fig. 2 shows ability vs date; Fig. 3 shows item parameters.
   - The 3 new stat-genetics tasks sit among the harder, discriminating items (b 0.2–0.9, a 1.5–1.9).
   - Only David's 2 tasks are harder.
@@ -120,10 +120,29 @@ Scripts are in `scripts/cluster/`: `overnight.sh`, `phase2.sh` … `phase5.sh`, 
 
 ## 5. Open items for Petr (ask, don't guess)
 
-- Include the phase-5 4B models? (Gemma 4 E4B, Qwen3.5-4B, Nemotron 3 Nano 4B; running as of 13:30, see `/work/phase5.log`.)
 - Confirm release dates and sizes for the large eInfra models and the Gemma 4 eInfra variant.
 - Re-run Mistral Medium 3.5's new tasks when eInfra is back.
 - The laptop 60-min re-run is incomplete (2/13).
 - Authors and affiliations: the August TODO lists Petr Šimeček and Vojtěch Bystrý (CEITEC MU); add Anna Molíková,
   Jakub (Kuba), David Kouřil? Ask.
 - Data and code availability: repo URL and archive DOI.
+
+## 6. Final inclusion decision for the last-added models (Petr, 2026-12-13 ~21:45, no new runs)
+
+The models added on Dec 13 (phases 4 and 5) were run to separate release date from size. Final status
+(also in `analysis/models.csv`, column `status`):
+
+| Model | Released | Size | Tasks | Pass rate | Status | Why |
+|---|---|---|---|---|---|---|
+| Gemma 4 12B | May 2026 | 12B | 55/55 | 0.55 | **included** | recent ~12B point |
+| Gemma 4 E4B | Mar 2026 | 8B (~4B effective) | 55/55 | 0.13 | **included** | recent small; complete within budget |
+| Qwen2.5-72B | Sep 2024 | 72B | 55/55 | 0.09 | **included** | older large; 1 context overflow counted as fail |
+| Llama 3.3 70B | Dec 2024 | 70B | 55/55 | 0.02 | **included** | older large |
+| DeepSeek-V3 | Dec 2024 | 671B / 37B | 52/55 | 0.21 | **included** | older large; 3 cells missing (infra errors), fine for the statistics |
+| Qwen3.5-4B | Feb 2026 | 4.7B | 52/55 | 0.40 | **excluded (budget)** | hit the $5 GPU wall-clock cap; same rule as Qwen3-4B/8B. Mention its partial 0.40 in the supplement only. |
+| Nemotron 3 Nano 4B | Mar 2026 | 4B | 55/55 | 0.09 | **excluded (serving artefact)** | 43/55 trials had agent parse errors (reasoning leaked into the answer: no vLLM reasoning parser was configured) vs 28/55 for the other 4B models. Mention in the supplement. |
+| Llama 4 Scout | Apr 2025 | 109B / 17B | 47/55 | 0.00 | **excluded (budget)** | runaway contexts (58M input tokens) |
+
+Write it this way in Methods: models stopped by the budget guard are excluded and listed (6 models), plus one
+excluded for a serving configuration problem. The Qwen3.5 family in the main analysis is therefore 9B (0.50),
+27B (0.85) and 35B-A3B (0.79): a within-family size ladder from one release window (Feb–Mar 2026).
