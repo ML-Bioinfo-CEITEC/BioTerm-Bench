@@ -1,0 +1,5 @@
+old_chrom	old_start	old_end	new_chrom	new_start	strand
+old1	1	1200	new1	501	+
+old1	2001	2800	new1	3001	-
+old2	1	900	new2	101	-
+old2	1501	2400	new2	2001	+

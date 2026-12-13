@@ -1,0 +1,11 @@
+# OpenRouter-only models (<=40B; not on the HF router, or only with 40k context there).
+# Old "before" anchors first: Mistral Nemo (Jul 2024) ... Ministral 3B (Dec 2025).
+mistralai/mistral-nemo
+# mistralai/mistral-small-3.1-24b-instruct  # HTTP 500 at its only provider; self-hosted on HF endpoint instead
+qwen/qwen3-14b
+qwen/qwen3-30b-a3b
+qwen/qwen3-32b
+mistralai/mistral-small-3.2-24b-instruct
+mistralai/ministral-3b-2512
+mistralai/ministral-8b-2512
+mistralai/ministral-14b-2512

@@ -1,0 +1,5 @@
+# lane	mode	model_arg	api_base	base_jobs	job	k	max_tokens	price_key
+TOKEN	full	openai/meta-llama/Llama-3.3-70B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-meta-llama-llama-3-3-70b-instruct-deepinfra-k1-20261213	1	32768	meta-llama/Llama-3.3-70B-Instruct:deepinfra
+TOKEN	full	openai/Qwen/Qwen2.5-72B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-qwen-qwen2-5-72b-instruct-deepinfra-k1-20261213	1	8192	Qwen/Qwen2.5-72B-Instruct:deepinfra
+TOKEN	full	openai/meta-llama/Llama-4-Scout-17B-16E-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-meta-llama-llama-4-scout-17b-16e-instruct-deepinfra-k1-20261213	1	32768	meta-llama/Llama-4-Scout-17B-16E-Instruct:deepinfra
+TOKEN	full	openai/deepseek-ai/DeepSeek-V3:deepinfra	https://router.huggingface.co/v1	-	hfr-deepseek-ai-deepseek-v3-deepinfra-k1-20261213	1	32768	deepseek-ai/DeepSeek-V3:deepinfra

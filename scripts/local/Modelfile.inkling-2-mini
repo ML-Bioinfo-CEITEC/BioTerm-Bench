@@ -1,0 +1,5 @@
+# Inkling 2 Mini (26.2B total / 3.4B active, looped MoE), Unsloth UD-Q4_K_M GGUF (huggingface.co/unsloth/Inkling-2-Mini-GGUF).
+# Sampling left at the GGUF/Ollama defaults (the model card gives no recommendation).
+FROM /Users/petr/models/gguf/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_M.gguf
+PARAMETER num_ctx 32768
+# 64k context needed 34 GB (44% CPU offload) on a 32 GB M4; 32k used instead.

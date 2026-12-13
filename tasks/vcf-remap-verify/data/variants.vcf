@@ -1,0 +1,38 @@
+##fileformat=VCFv4.2
+##contig=<ID=old1,length=3200>
+##contig=<ID=old2,length=3200>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+old1	510	.	T	A	50	PASS	.
+old1	525	.	C	T	50	PASS	.
+old1	571	.	A	G	50	PASS	.
+old1	657	.	G	T	50	PASS	.
+old1	687	.	T	C	50	PASS	.
+old1	1161	.	T	C	50	PASS	.
+old1	1313	.	G	C	50	PASS	.
+old1	1544	.	T	G	50	PASS	.
+old1	1700	.	A	G	50	PASS	.
+old1	1737	.	C	A	50	PASS	.
+old1	2076	.	T	G	50	PASS	.
+old1	2331	.	A	T	50	PASS	.
+old1	2402	.	T	C	50	PASS	.
+old1	2407	.	G	A	50	PASS	.
+old1	2571	.	A	C	50	PASS	.
+old1	2883	.	G	C	50	PASS	.
+old1	3072	.	A	G	50	PASS	.
+old2	111	.	A	T	50	PASS	.
+old2	393	.	G	T	50	PASS	.
+old2	456	.	A	C	50	PASS	.
+old2	648	.	T	C	50	PASS	.
+old2	835	.	G	C	50	PASS	.
+old2	1035	.	G	A	50	PASS	.
+old2	1120	.	G	C	50	PASS	.
+old2	1229	.	G	A	50	PASS	.
+old2	2203	.	C	A	50	PASS	.
+old2	2205	.	A	G	50	PASS	.
+old2	2412	.	T	C	50	PASS	.
+old2	2422	.	G	T	50	PASS	.
+old2	2595	.	A	T	50	PASS	.
+old2	2596	.	G	C	50	PASS	.
+old2	2657	.	G	C	50	PASS	.
+old2	3085	.	T	A	50	PASS	.
+old2	3089	.	G	C	50	PASS	.

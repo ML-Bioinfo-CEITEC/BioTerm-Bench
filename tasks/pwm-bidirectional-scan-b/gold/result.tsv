@@ -1,0 +1,7 @@
+seq_id	start_1based	strand	forward_sequence	log2_score
+seq1	104	+	GATATGC	11.995871
+seq2	103	-	GCATATC	11.995871
+seq3	31	+	GATATGC	11.995871
+seq4	35	-	GCATATC	11.995871
+seq5	52	+	GATATGC	11.995871
+seq6	188	-	GCATATC	11.995871

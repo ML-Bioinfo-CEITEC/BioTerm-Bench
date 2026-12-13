@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: install helper deps
-        run: pip install click pytest
+        run: pip install click pytest numpy scipy
 
       - name: syntax-check shell scripts
         run: |

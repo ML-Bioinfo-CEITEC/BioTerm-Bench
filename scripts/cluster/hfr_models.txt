@@ -1,0 +1,18 @@
+# Models served through the Hugging Face router (router.huggingface.co/v1), billed to HF
+# credits at provider prices. Format: <hf-repo-id>:<provider> (pinned for reproducibility).
+openai/gpt-oss-20b:coreweave
+google/gemma-4-26B-A4B-it:deepinfra
+google/gemma-4-31B-it:deepinfra
+Qwen/Qwen3.6-35B-A3B:deepinfra
+Qwen/Qwen3.5-9B:deepinfra
+google/gemma-3-27b-it:deepinfra
+Qwen/Qwen3-30B-A3B-Instruct-2507:nebius
+Qwen/Qwen3.5-35B-A3B:deepinfra
+nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:deepinfra
+Qwen/Qwen3.6-27B:deepinfra
+Qwen/Qwen3.5-27B:deepinfra
+zai-org/GLM-4.7-Flash:cloudflare
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16:nebius
+ibm-granite/granite-4.2-8b:coreweave
+RadixArk/DaisyRose-27B:deepinfra
+# LiquidAI/LFM2.5-24B-A2B:liquid   # rate-limited at its only provider on 2026-12-11; retry later
