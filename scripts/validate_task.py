@@ -42,7 +42,11 @@ VALID_CATEGORIES = {
     "qc",
     "metadata",
     "synthesis",
+    "statgen",  # v1.1 statistical-genetics tasks (genotype QC/PCA, GWAS, PRS)
 }
+# Stat-genetics instructions must state the exact statistical model (filters, covariates, transforms, allele
+# coding) to be gradeable, and their text is frozen: the v1.1 model panel was run on it.
+MAX_INSTRUCTION_WORDS_BY_CATEGORY = {"statgen": 300}
 
 REQUIRED_FILES = [
     "task.toml",
@@ -125,10 +129,14 @@ def _check_instruction(task_dir: Path) -> list[str]:
         return []
     text = p.read_text()
     words = len(text.split())
-    if words >= MAX_INSTRUCTION_WORDS:
-        return [
-            f"instruction.md is {words} words (limit {MAX_INSTRUCTION_WORDS - 1})"
-        ]
+    limit = MAX_INSTRUCTION_WORDS
+    try:
+        cat = tomllib.loads((task_dir / "task.toml").read_text()).get("metadata", {}).get("category")
+        limit = MAX_INSTRUCTION_WORDS_BY_CATEGORY.get(cat, MAX_INSTRUCTION_WORDS)
+    except (OSError, tomllib.TOMLDecodeError):
+        pass
+    if words >= limit:
+        return [f"instruction.md is {words} words (limit {limit - 1})"]
     return []
 
 

@@ -314,8 +314,11 @@ def grade(task_dir, out):
 
 
 def validate(name, d, solve_main, wrong_main):
-    ok, msg = grade(d, run_local(solve_main, d / "data"))
+    oracle_out = run_local(solve_main, d / "data")
+    ok, msg = grade(d, oracle_out)
     assert ok, f"{name}: ORACLE FAILS: {msg}"
+    # reference outputs for the repo convention (gold/ is never mounted; the grader embeds its own key)
+    shutil.copytree(oracle_out, d / "gold", dirs_exist_ok=True)
     for label, code in wrong_main.items():
         assert textwrap.dedent(code) != textwrap.dedent(solve_main), f"{name}: wrong '{label}' identical to oracle"
         bad, msg = grade(d, run_local(code, d / "data"))
