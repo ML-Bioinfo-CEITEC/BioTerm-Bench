@@ -1,0 +1,93 @@
+# Verification receipt for the 27 v1.0 candidate tasks
+# Generated 2026-08-25T02:03:16Z
+#
+# Three independent checks. A grader that always passes fails 'rejects';
+# one that always fails fails 'accepts'; one that grades formatting
+# rather than substance passes both and fails 'tolerant'.
+
+## accepts the reference answer (check_oracle.sh)
+  PASS     align-affine-gap-score
+  PASS     bam-pair-orientation-stats
+  PASS     bam-softclip-breakpoints
+  PASS     counts-fisher-bh-fdr
+  PASS     depth-gc-bias-correction
+  PASS     fastq-expected-errors
+  PASS     fastq-expected-errors-nohint
+  PASS     fastq-umi-dedup
+  PASS     gtf-cds-integrity
+  PASS     gtf-merged-exonic-length
+  PASS     gtf-merged-exonic-length-nohint
+  PASS     gtf-utr-lengths
+  PASS     hmm-viterbi-segments
+  PASS     interval-weighted-scheduling
+  PASS     kmer-debruijn-unitigs
+  PASS     kmer-index-similar-pairs
+  PASS     ortholog-synteny-blocks
+  PASS     phylo-fitch-parsimony
+  PASS     phylo-neighbor-joining
+  PASS     popgen-haplotype-em
+  PASS     rnaseq-sample-qc-report
+  PASS     rnaseq-tpm-rpkm-divergence
+  PASS     rnaseq-tpm-rpkm-divergence-nohint
+  PASS     vcf-denovo-strict
+  PASS     vcf-leftalign-concordance
+  PASS     vcf-phase-blocks
+  PASS     vcf-remap-verify
+
+## rejects a corrupted answer (check_grader_rejects.sh)
+  ok       align-affine-gap-score
+  ok       bam-pair-orientation-stats
+  ok       bam-softclip-breakpoints
+  ok       counts-fisher-bh-fdr
+  ok       depth-gc-bias-correction
+  ok       fastq-expected-errors
+  ok       fastq-expected-errors-nohint
+  ok       fastq-umi-dedup
+  ok       gtf-cds-integrity
+  ok       gtf-merged-exonic-length
+  ok       gtf-merged-exonic-length-nohint
+  ok       gtf-utr-lengths
+  ok       hmm-viterbi-segments
+  ok       interval-weighted-scheduling
+  ok       kmer-debruijn-unitigs
+  ok       kmer-index-similar-pairs
+  ok       ortholog-synteny-blocks
+  ok       phylo-fitch-parsimony
+  ok       phylo-neighbor-joining
+  ok       popgen-haplotype-em
+  ok       rnaseq-sample-qc-report
+  ok       rnaseq-tpm-rpkm-divergence
+  ok       rnaseq-tpm-rpkm-divergence-nohint
+  ok       vcf-denovo-strict
+  ok       vcf-leftalign-concordance
+  ok       vcf-phase-blocks
+  ok       vcf-remap-verify
+
+## accepts a correct answer formatted differently (check_grader_tolerant.sh)
+  n/a       align-affine-gap-score (no float fields to perturb)
+  ok        bam-pair-orientation-stats
+  n/a       bam-softclip-breakpoints (no float fields to perturb)
+  n/a       counts-fisher-bh-fdr (no float fields to perturb)
+  ok        depth-gc-bias-correction
+  ok        fastq-expected-errors
+  ok        fastq-expected-errors-nohint
+  n/a       fastq-umi-dedup (no float fields to perturb)
+  n/a       gtf-cds-integrity (no float fields to perturb)
+  n/a       gtf-merged-exonic-length (no float fields to perturb)
+  n/a       gtf-merged-exonic-length-nohint (no float fields to perturb)
+  n/a       gtf-utr-lengths (no float fields to perturb)
+  n/a       hmm-viterbi-segments (no float fields to perturb)
+  ok        interval-weighted-scheduling
+  n/a       kmer-debruijn-unitigs (no float fields to perturb)
+  n/a       kmer-index-similar-pairs (no float fields to perturb)
+  n/a       ortholog-synteny-blocks (no float fields to perturb)
+  n/a       phylo-fitch-parsimony (no float fields to perturb)
+  ok        phylo-neighbor-joining
+  ok        popgen-haplotype-em
+  ok        rnaseq-sample-qc-report
+  ok        rnaseq-tpm-rpkm-divergence
+  ok        rnaseq-tpm-rpkm-divergence-nohint
+  ok        vcf-denovo-strict
+  n/a       vcf-leftalign-concordance (no float fields to perturb)
+  n/a       vcf-phase-blocks (no float fields to perturb)
+  n/a       vcf-remap-verify (no float fields to perturb)

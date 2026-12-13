@@ -1,0 +1,2 @@
+gene	representative_umi	read_count	raw_umis	members
+Row order: input gene order; within a gene, decreasing representative count then UMI alphabetically.

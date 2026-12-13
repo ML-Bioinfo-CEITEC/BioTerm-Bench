@@ -1,0 +1,6 @@
+seq_id	start_1based	strand	forward_sequence	log2_score
+seq1	162	+	GGATAC	10.282175
+seq2	174	-	GTATCC	10.282175
+seq3	30	+	GGATAC	10.282175
+seq4	74	-	GTATCC	10.282175
+seq5	96	+	GGATAC	10.282175

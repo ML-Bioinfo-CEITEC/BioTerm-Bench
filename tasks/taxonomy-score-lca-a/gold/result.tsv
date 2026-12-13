@@ -1,0 +1,14 @@
+query	best_score	retained_hits	lca_taxon	lca_rank
+q001	85	4	root	root
+q002	100	3	root	root
+q003	81	4	root	root
+q004	91	4	root	root
+q005	81	2	root	root
+q006	86	3	root	root
+q007	100	3	root	root
+q008	100	3	root	root
+q009	83	3	root	root
+q010	87	3	root	root
+q011	94	3	root	root
+q012	91	3	root	root
+q013	100	3	root	root

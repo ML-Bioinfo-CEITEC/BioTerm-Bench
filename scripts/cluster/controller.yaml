@@ -1,0 +1,87 @@
+# BioTerm-Bench Harbor controller in namespace simecek-ns (adapted from Anička's
+# k8s/harbor-controller.yaml on branch windows_configuration).
+# Every trial becomes its own sandbox pod via harbor_k8s_env.py.
+#
+#   kubectl create -f scripts/cluster/controller.yaml
+#   kubectl exec -it -n simecek-ns job/harbor-controller -- bash
+#
+# Secrets (create once):
+#   harbor-kubeconfig  key config   = your Rancher kubeconfig (~/.kube/cerit.yaml)
+#   bioterm-keys       keys HF_TOKEN, OPENROUTER_API_KEY
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bioterm-work
+  namespace: simecek-ns
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: nfs-csi
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: harbor-controller
+  namespace: simecek-ns
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: harbor-controller
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: main
+          image: python:3.12
+          command: ["sleep", "infinity"]
+          workingDir: /work
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: "1", memory: 2Gi}
+            limits: {cpu: "2", memory: 4Gi}
+          env:
+            - {name: TZ, value: Europe/Prague}
+            # Pods have no direct internet egress; go through the MUNI proxy.
+            - {name: HTTPS_PROXY, value: "http://proxy.muni.cz:3128"}
+            - {name: HTTP_PROXY, value: "http://proxy.muni.cz:3128"}
+            - {name: https_proxy, value: "http://proxy.muni.cz:3128"}
+            - {name: http_proxy, value: "http://proxy.muni.cz:3128"}
+            - {name: NO_PROXY, value: "localhost,127.0.0.1,.e-infra.cz,.svc,.cluster.local"}
+            - {name: no_proxy, value: "localhost,127.0.0.1,.e-infra.cz,.svc,.cluster.local"}
+            - {name: HOME, value: /work/home}
+            - {name: PATH, value: /work/home/.local/bin:/work/home/bin:/usr/local/bin:/usr/bin:/bin}
+            - {name: PYTHONPATH, value: /work/BioTerm-Bench/scripts/cluster}
+            - name: POD_NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+            - {name: KUBECONFIG, value: /etc/kube/config}
+            - name: HF_TOKEN
+              valueFrom: {secretKeyRef: {name: bioterm-keys, key: HF_TOKEN}}
+            - name: OPENROUTER_API_KEY
+              valueFrom: {secretKeyRef: {name: bioterm-keys, key: OPENROUTER_API_KEY}}
+          volumeMounts:
+            - {mountPath: /work, name: work}
+            - {mountPath: /etc/kube, name: kubeconfig, readOnly: true}
+      volumes:
+        - name: work
+          persistentVolumeClaim: {claimName: bioterm-work}
+        - name: kubeconfig
+          secret:
+            secretName: harbor-kubeconfig
+            defaultMode: 0440
+            items: [{key: config, path: config}]

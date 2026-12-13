@@ -66,11 +66,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Map Docker TARGETARCH to common arch labels used by upstream releases.
-#   amd64 -> x86_64 / linux64
+#   amd64 -> x64 / amd64       (NCBI BLAST+ / seqkit release names)
 #   arm64 -> aarch64 / arm64
 RUN set -eux; \
     case "${TARGETARCH}" in \
-        amd64) echo "x86_64"  > /tmp/arch_gnu;  echo "linux64" > /tmp/arch_label ;; \
+        amd64) echo "x64"     > /tmp/arch_gnu;  echo "amd64"   > /tmp/arch_label ;; \
         arm64) echo "aarch64" > /tmp/arch_gnu;  echo "arm64"   > /tmp/arch_label ;; \
         *) echo "unsupported TARGETARCH=${TARGETARCH}" >&2; exit 1 ;; \
     esac
@@ -125,7 +125,9 @@ RUN set -eux; \
         tar -xjf bwa-mem2-${BWA_MEM2_VERSION}_x64-linux.tar.bz2; \
         rm bwa-mem2-${BWA_MEM2_VERSION}_x64-linux.tar.bz2; \
         mv bwa-mem2-${BWA_MEM2_VERSION}_x64-linux bwa-mem2; \
-        ln -s /opt/bwa-mem2/bwa-mem2 /usr/local/bin/bwa-mem2; \
+        # link the launcher *and* its per-SIMD binaries: the launcher looks
+        # for bwa-mem2.<simd> next to the path it was invoked as
+        ln -s /opt/bwa-mem2/bwa-mem2* /usr/local/bin/; \
     else \
         echo "arm64 build: bwa-mem2 not available; classic bwa is the default aligner"; \
     fi

@@ -1,0 +1,6 @@
+umi	n_reads	n_kept	kept_ids
+ACGTAC	14	6	read0001,read0005,read0008,read0011,read0012,read0014
+CATGGA	18	6	read0045,read0047,read0050,read0051,read0054,read0058
+GGCATT	13	5	read0030,read0031,read0033,read0037,read0041
+TACCGT	10	3	read0061,read0066,read0070
+TTGCAA	15	6	read0015,read0016,read0019,read0020,read0025,read0026

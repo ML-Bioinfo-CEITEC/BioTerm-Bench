@@ -1,0 +1,12 @@
+group	input_intervals	merged_blocks	raw_length	union_length	duplicated_length
+G01	5	1	228	169	59
+G02	5	3	166	137	29
+G03	5	1	247	149	98
+G04	5	3	217	147	70
+G05	5	3	200	176	24
+G06	5	1	242	186	56
+G07	5	2	217	133	84
+G08	5	2	232	161	71
+G09	5	3	169	125	44
+G10	5	1	251	149	102
+G11	5	2	219	162	57

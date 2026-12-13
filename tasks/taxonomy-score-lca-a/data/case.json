@@ -1,0 +1,442 @@
+{
+  "fraction": 0.78,
+  "input_schema": "parent: taxon to parent; rank: taxon to rank; queries: [query_id, [[taxon, score], ...]]",
+  "operation": "taxonomy_lca",
+  "parent": {
+    "P1": "root",
+    "P1G1": "P1",
+    "P1G1S1": "P1G1",
+    "P1G1S2": "P1G1",
+    "P1G1S3": "P1G1",
+    "P1G2": "P1",
+    "P1G2S1": "P1G2",
+    "P1G2S2": "P1G2",
+    "P1G2S3": "P1G2",
+    "P1G3": "P1",
+    "P1G3S1": "P1G3",
+    "P1G3S2": "P1G3",
+    "P1G3S3": "P1G3",
+    "P2": "root",
+    "P2G1": "P2",
+    "P2G1S1": "P2G1",
+    "P2G1S2": "P2G1",
+    "P2G1S3": "P2G1",
+    "P2G2": "P2",
+    "P2G2S1": "P2G2",
+    "P2G2S2": "P2G2",
+    "P2G2S3": "P2G2",
+    "P2G3": "P2",
+    "P2G3S1": "P2G3",
+    "P2G3S2": "P2G3",
+    "P2G3S3": "P2G3",
+    "P3": "root",
+    "P3G1": "P3",
+    "P3G1S1": "P3G1",
+    "P3G1S2": "P3G1",
+    "P3G1S3": "P3G1",
+    "P3G2": "P3",
+    "P3G2S1": "P3G2",
+    "P3G2S2": "P3G2",
+    "P3G2S3": "P3G2",
+    "P3G3": "P3",
+    "P3G3S1": "P3G3",
+    "P3G3S2": "P3G3",
+    "P3G3S3": "P3G3",
+    "P4": "root",
+    "P4G1": "P4",
+    "P4G1S1": "P4G1",
+    "P4G1S2": "P4G1",
+    "P4G1S3": "P4G1",
+    "P4G2": "P4",
+    "P4G2S1": "P4G2",
+    "P4G2S2": "P4G2",
+    "P4G2S3": "P4G2",
+    "P4G3": "P4",
+    "P4G3S1": "P4G3",
+    "P4G3S2": "P4G3",
+    "P4G3S3": "P4G3",
+    "root": null
+  },
+  "queries": [
+    [
+      "q001",
+      [
+        [
+          "P1G1S1",
+          85
+        ],
+        [
+          "P3G1S2",
+          84
+        ],
+        [
+          "P2G1S1",
+          63
+        ],
+        [
+          "P4G3S1",
+          79
+        ],
+        [
+          "P3G2S1",
+          68
+        ]
+      ]
+    ],
+    [
+      "q002",
+      [
+        [
+          "P4G3S2",
+          58
+        ],
+        [
+          "P3G3S2",
+          100
+        ],
+        [
+          "P4G3S3",
+          100
+        ],
+        [
+          "P3G2S1",
+          68
+        ],
+        [
+          "P2G3S1",
+          79
+        ]
+      ]
+    ],
+    [
+      "q003",
+      [
+        [
+          "P1G2S3",
+          71
+        ],
+        [
+          "P3G3S1",
+          64
+        ],
+        [
+          "P2G3S2",
+          78
+        ],
+        [
+          "P4G1S2",
+          81
+        ],
+        [
+          "P4G1S3",
+          56
+        ]
+      ]
+    ],
+    [
+      "q004",
+      [
+        [
+          "P2G1S1",
+          91
+        ],
+        [
+          "P2G2S1",
+          53
+        ],
+        [
+          "P1G3S3",
+          76
+        ],
+        [
+          "P4G3S3",
+          85
+        ],
+        [
+          "P1G1S1",
+          79
+        ]
+      ]
+    ],
+    [
+      "q005",
+      [
+        [
+          "P2G3S1",
+          81
+        ],
+        [
+          "P3G1S1",
+          52
+        ],
+        [
+          "P4G1S2",
+          56
+        ],
+        [
+          "P3G3S2",
+          57
+        ],
+        [
+          "P1G2S3",
+          80
+        ]
+      ]
+    ],
+    [
+      "q006",
+      [
+        [
+          "P1G1S1",
+          83
+        ],
+        [
+          "P4G3S3",
+          64
+        ],
+        [
+          "P3G2S3",
+          63
+        ],
+        [
+          "P4G3S1",
+          80
+        ],
+        [
+          "P1G2S3",
+          86
+        ]
+      ]
+    ],
+    [
+      "q007",
+      [
+        [
+          "P2G1S3",
+          73
+        ],
+        [
+          "P1G2S2",
+          100
+        ],
+        [
+          "P3G1S3",
+          70
+        ],
+        [
+          "P3G1S1",
+          97
+        ],
+        [
+          "P3G3S3",
+          91
+        ]
+      ]
+    ],
+    [
+      "q008",
+      [
+        [
+          "P1G3S2",
+          96
+        ],
+        [
+          "P2G1S1",
+          99
+        ],
+        [
+          "P3G2S1",
+          100
+        ],
+        [
+          "P2G3S1",
+          64
+        ],
+        [
+          "P4G2S1",
+          67
+        ]
+      ]
+    ],
+    [
+      "q009",
+      [
+        [
+          "P3G3S2",
+          55
+        ],
+        [
+          "P4G2S2",
+          56
+        ],
+        [
+          "P1G1S1",
+          83
+        ],
+        [
+          "P4G2S3",
+          74
+        ],
+        [
+          "P3G3S3",
+          72
+        ]
+      ]
+    ],
+    [
+      "q010",
+      [
+        [
+          "P4G3S3",
+          87
+        ],
+        [
+          "P2G2S2",
+          64
+        ],
+        [
+          "P4G2S3",
+          67
+        ],
+        [
+          "P1G2S3",
+          75
+        ],
+        [
+          "P2G3S3",
+          86
+        ]
+      ]
+    ],
+    [
+      "q011",
+      [
+        [
+          "P2G3S2",
+          94
+        ],
+        [
+          "P4G3S3",
+          74
+        ],
+        [
+          "P2G1S2",
+          79
+        ],
+        [
+          "P4G2S2",
+          56
+        ],
+        [
+          "P3G3S1",
+          69
+        ]
+      ]
+    ],
+    [
+      "q012",
+      [
+        [
+          "P3G1S1",
+          89
+        ],
+        [
+          "P2G3S3",
+          80
+        ],
+        [
+          "P4G1S3",
+          69
+        ],
+        [
+          "P3G2S2",
+          91
+        ],
+        [
+          "P4G2S2",
+          67
+        ]
+      ]
+    ],
+    [
+      "q013",
+      [
+        [
+          "P1G2S1",
+          69
+        ],
+        [
+          "P3G2S3",
+          65
+        ],
+        [
+          "P3G2S1",
+          100
+        ],
+        [
+          "P3G3S2",
+          89
+        ],
+        [
+          "P2G3S1",
+          83
+        ]
+      ]
+    ]
+  ],
+  "rank": {
+    "P1": "phylum",
+    "P1G1": "genus",
+    "P1G1S1": "species",
+    "P1G1S2": "species",
+    "P1G1S3": "species",
+    "P1G2": "genus",
+    "P1G2S1": "species",
+    "P1G2S2": "species",
+    "P1G2S3": "species",
+    "P1G3": "genus",
+    "P1G3S1": "species",
+    "P1G3S2": "species",
+    "P1G3S3": "species",
+    "P2": "phylum",
+    "P2G1": "genus",
+    "P2G1S1": "species",
+    "P2G1S2": "species",
+    "P2G1S3": "species",
+    "P2G2": "genus",
+    "P2G2S1": "species",
+    "P2G2S2": "species",
+    "P2G2S3": "species",
+    "P2G3": "genus",
+    "P2G3S1": "species",
+    "P2G3S2": "species",
+    "P2G3S3": "species",
+    "P3": "phylum",
+    "P3G1": "genus",
+    "P3G1S1": "species",
+    "P3G1S2": "species",
+    "P3G1S3": "species",
+    "P3G2": "genus",
+    "P3G2S1": "species",
+    "P3G2S2": "species",
+    "P3G2S3": "species",
+    "P3G3": "genus",
+    "P3G3S1": "species",
+    "P3G3S2": "species",
+    "P3G3S3": "species",
+    "P4": "phylum",
+    "P4G1": "genus",
+    "P4G1S1": "species",
+    "P4G1S2": "species",
+    "P4G1S3": "species",
+    "P4G2": "genus",
+    "P4G2S1": "species",
+    "P4G2S2": "species",
+    "P4G2S3": "species",
+    "P4G3": "genus",
+    "P4G3S1": "species",
+    "P4G3S2": "species",
+    "P4G3S3": "species",
+    "root": "root"
+  }
+}

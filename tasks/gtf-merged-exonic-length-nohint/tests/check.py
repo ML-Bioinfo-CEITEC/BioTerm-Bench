@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Grader for gtf-merged-exonic-length-nohint.
+
+The expected answer is embedded here rather than mounted from ../gold: Harbor
+uploads tests/ only at verification time, so nothing in this file is visible to
+the agent while it works.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+OUT = Path("/app/output/exonic_lengths.tsv")
+
+EXPECTED = """\
+gene_id	n_transcripts	summed_exon_len	merged_exon_len	intronic_len
+GENE0001	3	3631	2329	649
+GENE0002	1	182	182	534
+GENE0003	4	2793	1387	678
+GENE0004	1	494	494	1617
+GENE0005	1	1113	1113	2845
+GENE0006	4	4283	3103	1361
+GENE0007	4	5989	4088	1101
+GENE0008	1	1204	1204	1667
+GENE0009	3	2578	1837	1600
+GENE0010	4	4802	2833	1723
+GENE0011	4	4574	3061	1744
+GENE0012	1	1324	1324	2762
+GENE0013	2	1560	1560	2631
+GENE0014	2	935	828	499
+GENE0015	2	1995	1915	1435
+GENE0016	1	718	718	1517
+GENE0017	1	228	228	404
+GENE0018	1	519	519	1227
+GENE0019	2	3064	2105	1349
+GENE0020	4	4488	2978	1529
+GENE0021	1	776	776	2014
+GENE0022	4	3348	2354	1278
+GENE0023	2	555	428	560
+GENE0024	1	1061	1061	2407
+GENE0025	1	484	484	209
+GENE0026	1	1217	1217	1200
+GENE0027	4	3489	2425	745
+GENE0028	1	1492	1492	3564
+GENE0029	4	3826	2904	1357
+GENE0030	3	2751	2158	742
+GENE0031	4	3489	2206	2538
+GENE0032	3	2227	1830	1440
+GENE0033	2	2327	1966	2190
+GENE0034	2	1441	1191	1297
+GENE0035	2	2174	1978	1176
+GENE0036	2	2853	2760	2086
+GENE0037	1	1116	1116	2196
+GENE0038	4	4101	2545	1169
+GENE0039	4	3428	2330	843
+GENE0040	3	4147	3021	616
+GENE0041	4	3363	2514	1138
+GENE0042	2	1931	1747	1412
+GENE0043	4	3714	2314	1951
+GENE0044	4	2188	1466	1437
+GENE0045	2	2068	1716	961
+GENE0046	1	600	600	1445
+GENE0047	2	1461	972	587
+GENE0048	1	683	683	1673
+GENE0049	4	3905	2527	760
+GENE0050	3	3055	1763	663
+GENE0051	3	2167	1493	2243
+GENE0052	1	1347	1347	2276
+GENE0053	4	3402	2430	2161
+GENE0054	1	593	593	819
+GENE0055	2	2452	2041	2050
+GENE0056	2	3084	2736	1090
+GENE0057	4	3514	2494	2909
+GENE0058	1	344	344	758
+GENE0059	4	3808	2930	1967
+GENE0060	2	1472	1160	693
+GENE0061	2	1707	1495	1126
+GENE0062	3	1813	1649	837
+GENE0063	3	2357	1701	2548
+GENE0064	2	1783	1446	2202
+GENE0065	1	1101	1101	1731
+GENE0066	2	954	798	954
+GENE0067	4	2198	1306	326
+GENE0068	2	1369	1066	719
+GENE0069	4	4530	3034	1747
+GENE0070	1	422	422	1295
+GENE0071	1	1394	1394	2860
+GENE0072	4	3659	2319	1360
+GENE0073	3	2454	1752	1923
+GENE0074	4	4464	2975	1353
+GENE0075	1	1409	1409	2356
+GENE0076	2	1745	1545	1223
+GENE0077	1	1313	1313	1562
+GENE0078	2	1697	1583	1184
+GENE0079	3	3271	2393	1790
+GENE0080	4	4728	3487	1998
+GENE0081	4	3899	2680	1634
+GENE0082	3	3110	2539	2002
+GENE0083	2	2048	1662	3038
+GENE0084	3	2911	2210	1878
+GENE0085	1	1045	1045	1206
+GENE0086	2	1288	1288	1838
+GENE0087	4	3133	2026	2404
+GENE0088	1	775	775	1009
+GENE0089	1	284	284	1036
+GENE0090	4	3120	2312	827
+GENE0091	1	1265	1265	3383
+GENE0092	2	1618	1556	1960
+GENE0093	2	1613	1495	1263
+GENE0094	2	1810	1760	2141
+GENE0095	3	4538	3384	1455
+GENE0096	3	3114	2366	1851
+GENE0097	1	1186	1186	1814
+GENE0098	4	2980	2015	889
+GENE0099	3	2962	2252	1923
+GENE0100	2	2121	1920	2323
+GENE0101	4	4366	3011	1016
+GENE0102	4	3172	2036	212
+GENE0103	1	678	678	766
+GENE0104	1	1276	1276	2923
+GENE0105	2	1739	1315	1538
+GENE0106	1	917	917	1943
+GENE0107	4	2930	2334	2113
+GENE0108	2	1773	1686	2199
+GENE0109	1	536	536	641
+GENE0110	4	3718	2920	1999
+GENE0111	2	1813	1425	1520
+GENE0112	4	3504	2774	1380
+GENE0113	3	3047	2563	875
+GENE0114	2	2679	2173	1676
+GENE0115	2	931	821	362
+GENE0116	3	2486	1814	1234
+GENE0117	4	4593	2459	2163
+GENE0118	4	4476	3126	1331
+GENE0119	1	1162	1162	2817
+GENE0120	3	4161	2986	912
+"""
+
+
+def fail(msg: str) -> None:
+    print(f"FAIL: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def rows(text: str) -> list[list[str]]:
+    out = []
+    for line in text.replace("\r\n", "\n").split("\n"):
+        if not line.strip():
+            continue
+        out.append(line.rstrip("\n").split("\t"))
+    return out
+
+
+def main() -> None:
+    if not OUT.is_file():
+        fail(f"missing {OUT}")
+    got = rows(OUT.read_text())
+    want = rows(EXPECTED)
+    if not got:
+        fail("output is empty")
+    if got[0] != want[0]:
+        fail(f"header must be {want[0]}; got {got[0]}")
+    if len(got) != len(want):
+        fail(f"expected {len(want) - 1} data rows, got {len(got) - 1}")
+    ncol = len(want[0])
+    for i, (g, w) in enumerate(zip(got[1:], want[1:]), start=2):
+        if len(g) != ncol:
+            fail(f"line {i}: expected {ncol} tab-separated columns, got {len(g)}")
+        for j, (gv, wv) in enumerate(zip(g, w)):
+            col = want[0][j]
+            try:
+                wf = float(wv)
+            except ValueError:
+                if gv != wv:
+                    fail(f"line {i} column {col}: actual={gv} gold={wv}")
+                continue
+            try:
+                gf = float(gv)
+            except ValueError:
+                fail(f"line {i} column {col}: actual={gv} is not numeric, gold={wv}")
+            if abs(gf - wf) > 1e-06:
+                fail(f"line {i} column {col}: actual={gv} gold={wv}")
+    print("ok")
+
+
+main()
