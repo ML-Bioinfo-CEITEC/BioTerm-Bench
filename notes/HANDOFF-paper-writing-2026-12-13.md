@@ -1,5 +1,9 @@
 # Handoff to the paper-writing agent (2026-12-13)
 
+> **Update 2026-12-15 (read first): section 7 describes the current state.** The draft now exists and is built from the
+> FINAL data (45 configurations, 8,833 counted attempts, no further runs). Numbers in sections 3-4 below are from 13 Dec
+> and are superseded; take every number from `analysis/` or from the draft in `final_paper/v1.1-timing/`.
+
 You will write the first rough draft of the BioTerm-Bench paper. This file is your entry point. Everything
 numeric comes from `analysis/` (see `analysis/README.md`). **Do not copy numbers from the August draft
 (`paper/main.tex`) or from `notes/paper-claims.md`.** Those describe the obsolete v1.0 / summer runs.
@@ -115,6 +119,18 @@ Scripts are in `scripts/cluster/`: `overnight.sh`, `phase2.sh` … `phase5.sh`, 
   - The gap is mainly speed: median 12 vs 0.8 agent-minutes per trial; 11/13 fails are timeouts; laptop and cloud
     agree on 43/55 tasks.
   - This supports "runs on a laptop", with the time limit as the binding constraint.
+- **Agent time (new, 2026-12-14; details in `analysis/README.md` → "Agent time", numbers in
+  `analysis/timing_summary.md`):**
+  - LLM inference is 75% of agent time (86% on solved tasks); tool execution 23% (12%).
+  - Tool time is mostly waiting the agent asked for (81%); older models ask to wait far longer per command.
+  - A solved task takes a median 1.3 min and 6 LLM turns. Speed barely tracks accuracy (Spearman −0.14).
+  - Among models with pass rate ≥0.85, Inkling 2 Mini, Ergo and Qwen3.8-27B are fastest (0.6–0.75× the panel);
+    Kimi K3.1 Pro is slowest (4.2×) because of slow LLM calls on eInfra, while its tool time is the lowest.
+  - Figures: `analysis/figures/fig4_timing_breakdown.pdf` (all models, supplement) and
+    `analysis/figures/fig5_speed_strong_models.pdf` (strong models; could replace Fig. 3 in the main text or go to
+    the supplement — the article type allows 4 figures/tables).
+  - **Must say in Methods:** LLM time includes the serving route (provider, GPU, load), so it describes the model
+    as deployed; tool time is comparable because all commands ran on one cluster.
 - **Variability:** k = 2 attempts for the 11 stronger overnight models agree closely with attempt 1
   (e.g. Qwen3.6-27B 0.96, DaisyRose 0.98, Gemma 4 26B 0.84).
 
@@ -146,3 +162,42 @@ The models added on Dec 13 (phases 4 and 5) were run to separate release date fr
 Write it this way in Methods: models stopped by the budget guard are excluded and listed (6 models), plus one
 excluded for a serving configuration problem. The Qwen3.5 family in the main analysis is therefore 9B (0.50),
 27B (0.85) and 35B-A3B (0.79): a within-family size ladder from one release window (Feb–Mar 2026).
+
+## 7. State on 2026-12-15 evening: final data, draft updated (no new runs planned)
+
+### Data
+- Runs ended with phase 8 (hard stop 2026-12-15 20:25). Phases 6-8 added repeat attempts and fills; logs and decisions are in
+  `notes/phase6-status-2026-12-14.md`. All jobs are synced into `results_per_model/` (not in git; data deposition pending, Petr will decide).
+- **Panel = 45 configurations** (every `included` row of `analysis/models.csv`, now including Gemma 4 E4B). Every configuration
+  covers all 55 tasks. 8,833 counted attempts. Attempts per task: 4 for 27 configurations; at least 3 on average for 37 of 45;
+  about 2 for Qwen2.5-72B, Llama 3.3 70B, Gemma 3 27B, Mistral Small 3.1 and Magistral (see Table S1, column $k$).
+- **Counting rules** (Petr): context-window overflow = fail, including DeepInfra's wording "should not exceed max_num_tokens"
+  (added to `scripts/analysis/build_matrix.py` on 15 Dec; affects DeepSeek-V3). Infrastructure errors are not attempts.
+  A budget or time cap on a *later* sweep never excludes a model; its finished trials are kept.
+- **Exclusions:** budget stops on the only/first run: Qwen3-4B-Instruct-2507, Qwen3-8B, Qwen3.5-4B (runtime), Ministral 3B/8B/14B,
+  Llama 4 Scout (tokens); serving problem: Nemotron 3 Nano 4B (Table S1 group S); replaced routes: Qwen3-32B on OpenRouter, Flint free tier.
+- **Laptop:** Inkling 2 Mini 4-bit (Ollama, M4 32 GB): 42/55 at standard limits; rerunning the 13 failures with 60 min each passed 6
+  (cigar-consumption-ledger-c, hwe-exact-test-d, pwm-bidirectional-scan-d, statgen-qc-pca-c, ortholog-rbh-clusters,
+  vcf-diploid-consensus) -> 48/55. The local Qwen3.8-27B run was abandoned (2 tasks done; Petr: "Inkling will be enough").
+
+### Draft (`final_paper/v1.1-timing/`; Overleaf bundles `final_paper/BioTerm-Bench-overleaf-{main,supplement}.zip`)
+- `prepare.py` now reads the repo `analysis/` directly (it searches parent folders) and regenerates figures 1-3, S1, S3 and tables
+  panel/runs/sensitivity/tasks; `timing_figures.py` regenerates Figure 4, Figure S2 and `timing_numbers.txt`.
+  Rebuild PDFs with `tectonic -X compile main.tex` / `supplement.tex`. Backup of the pre-update draft: `final_paper/v1.1-timing.before-final-data/`.
+- On 15 Dec all numbers in main text, results and supplement were updated with minimal wording changes (Petr asked to keep edits
+  minimal). Headline values: date +3.31 log-odds/year (HC3 SE 0.23), size +0.60 per doubling (0.21), R^2 0.86 (date alone 0.78,
+  size alone <0.01), 38 configurations with both predictors; GLMM +4.51/year, +0.81/doubling; <=40B median pass rate 14.5% (2025)
+  vs 81.9% (2026); 8 configurations above 95%, of whose 62 failures genome profiling + SV detection account for 61%;
+  agent time 74% LLM / 24% commands (passed attempts 85% / 13%), passed attempt median 1.3 min; speed vs pass rate rho = -0.33 (42 configurations).
+- **Wording changes you should know about:**
+  - Results "Which tasks could the same agent repeat reliably?": the exactly-4-attempts subset grew from 9 to 16 configurations and now
+    includes weaker ones (Gemma 4 12B, gpt-oss-120b), so only 4 tasks are unanimous (was 21) and 2 configurations never pass GWAS.
+    Numbers are updated; the argument may deserve a reread (Petr has not reviewed it yet).
+  - Speed sentence now says speed was "only weakly related to accuracy" (rho -0.33), no longer "largely unrelated".
+  - Laptop placeholders in abstract and Results replaced with the final Inkling numbers above.
+  - Supplement: missing-data paragraph simplified (no missing cells); two Table S3 rows removed because they became identical to
+    the primary fit (DeepSeek-V3 reclassification, complete coverage); Table S1 note "X pending experiments" replaced by "S serving problem".
+- **Still open:** supplement "Reproduce the paper" has the placeholder `[to be added at deposition]` for the repository revision; data
+  deposition (results_per_model, ~1.5 GB + phase 6-8 jobs) is Petr's next instruction; nothing from 14-15 Dec is committed yet
+  (analysis outputs, scripts/cluster/phase6-8*, missing_tasks.py, build_matrix.py change, notes, final_paper/).
+- Discussion was not changed in this update. Main text = 3,965 words (limit 4,000; Methods is the place to cut if needed).

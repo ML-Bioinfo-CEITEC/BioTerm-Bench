@@ -8,6 +8,9 @@ Everything needed to reproduce the draft figures and numbers from raw Harbor tri
 python3 scripts/analysis/build_matrix.py                    # results_per_model/* + models.csv -> tables
 uv run --with numpy,scipy,pandas,matplotlib,statsmodels,tabulate python scripts/analysis/analyze.py
 #   (--include-experimental is kept for future experimental rows; none are marked experimental now)
+uv run --with numpy,pandas,matplotlib python scripts/analysis/timing.py   # time analysis (fig4, fig5)
+python3 scripts/analysis/outcome_table.py                                  # task x model table (after the two above)
+#   reads results_per_model/ if present, otherwise the committed analysis/timing_trials.csv
 ```
 
 New cluster jobs are first copied with `bash scripts/cluster/sync_results.sh`; it copies finished jobs and adds the
@@ -18,7 +21,7 @@ timing block. Jobs stopped by a cap have no `finished_at`; copy those by name wi
 | File | Content |
 |---|---|
 | `models.csv` | **Model registry** (hand-maintained). Columns: id, display name, vendor, release date + source, total/active params, size class, route, origin, status, job-folder prefixes, notes. **Edit this to fix dates/sizes or change inclusion.** |
-| `trials.csv` | One row per trial (6,174 rows): model, job, task, reward, exception, `counted`, `passed`, reason, agent minutes, tokens, cost |
+| `trials.csv` | One row per trial (9,862 rows, all registered models): model, job, task, reward, exception, `counted`, `passed`, reason, agent minutes, tokens, cost |
 | `counts_long.csv` | model × task: attempts, passes (counted trials only); input to IRT/GLMM |
 | `matrix_passrate.csv` | model × task pass rate (wide) |
 | `model_summary.csv` | Per model: coverage, attempts per task, pass rate + Wilson 95% CI, old-52 vs new-3, timeouts, context overflows, uncounted infra errors, median agent minutes |
@@ -27,6 +30,12 @@ timing block. Jobs stopped by a cap have no `finished_at`; copy those by name wi
 | `figures/fig1_passrate_vs_date.{png,pdf}` | Pass rate vs release date, by size class |
 | `figures/fig2_irt_ability_vs_date.{png,pdf}` | IRT ability vs release date |
 | `figures/fig3_irt_items.{png,pdf}` | Item difficulty vs discrimination; the 3 new tasks highlighted |
+| `timing_trials.csv` | One row per counted trial of an included model: agent wall time split into LLM / tool / other seconds, LLM turns, command batches, requested wait, output tokens |
+| `timing_models.csv` | Per model: LLM and tool share, seconds per LLM call, output tokens per LLM second, tool seconds per command batch, mean time per solved trial by component, task-adjusted relative times with 95% CI |
+| `timing_summary.md` | Auto-generated time analysis summary |
+| `task_model_outcomes.csv` | **One row per model x task** (numbers behind paper Figures 3 and 4): attempts, passes, failures split into wrong output / timeout / context overflow, passes at the time limit, uncounted infrastructure errors by type, mean agent minutes (all attempts and passed ones, split LLM / tool / other), LLM requests, tokens. `status` marks included vs excluded/laptop rows |
+| `figures/fig4_timing_breakdown.{png,pdf}` | Mean agent time per solved trial, split LLM / tool / other, 42 models with ≥5 solved trials |
+| `figures/fig5_speed_strong_models.{png,pdf}` | Task-adjusted relative time per solved task (total, LLM, tool) for the 16 models with pass rate ≥0.85 |
 
 ## Counting rules (decisions by Petr)
 
@@ -41,34 +50,32 @@ timing block. Jobs stopped by a cap have no `finished_at`; copy those by name wi
   - **Laptop runs** (`laptop`), compared separately (see below).
   - **Phase-5 small models** (`experimental`), until Petr decides.
 
-## Headline numbers (included models, 2026-12-13)
+## Headline numbers (included models, final data 2026-12-15)
 
-45 models, 5,415 counted trials. Breakdown:
-- Kuba's 10 eInfra models and Anna's 4 OpenRouter models: k = 4.
-- 11 stronger overnight models + Flint: k ≈ 2.
-- The rest: k = 1.
-
-Mistral Medium 3.5 has 52 tasks only: eInfra was down when the new tasks ran.
+45 models, 8,833 counted trials; every model covers all 55 tasks. Attempts per task: 4 for 27 of the 44 hosted paper
+configurations plus most 2026 models; at least 3 on average for 37; about 2 for Qwen2.5-72B, Llama 3.3 70B, Gemma 3 27B,
+Mistral Small 3.1 and Magistral. Repeat attempts come from phases 6-8 (`notes/phase6-status-2026-12-14.md`).
 
 Among the 38 models with a known size, release date and log2(size) are almost uncorrelated (Spearman −0.07). That is the reason the older large models (Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3) and Gemma 4 12B were added.
 
 | Analysis | Release date (per year) | Size (per doubling of total params) |
 |---|---|---|
-| Model-level OLS on empirical logit (n = 38, HC3) | +3.17 logit, SE 0.23 | +0.52, SE 0.15 (R² 0.87) |
-| Trial-level Bayesian binomial GLMM, random task + model | +4.5 logit, posterior SD 0.11 | +0.77, SD 0.05 |
+| Model-level OLS on empirical logit (n = 38, HC3) | +3.31 logit, SE 0.23 | +0.60, SE 0.21 (R² 0.86) |
+| Trial-level Bayesian binomial GLMM, random task + model | +4.51 logit, posterior SD 0.08 | +0.81, SD 0.03 |
 
-- Size alone explains nothing (R² 0.00), because the old models are large and the new ones mid-size.
+- Date alone R² 0.78; size alone explains nothing (R² < 0.01), because the old models are large and the new ones mid-size.
 - **Conclusion:** release date dominates; at a fixed date, larger is better.
 
 **2PL IRT:** the 3 new stat-genetics tasks are among the harder items.
 
 | Task | Difficulty b | Discrimination a |
 |---|---|---|
-| statgen-gwas-c | 0.90 | 1.9 |
-| statgen-prs-b | 0.55 | 1.5 |
-| statgen-qc-pca-c | 0.20 | 1.6 |
+| statgen-gwas-c | 1.26 | 2.2 |
+| statgen-prs-b | 0.78 | 1.5 |
+| statgen-qc-pca-c | 0.68 | 1.9 |
 
-Only `kmer-genome-profile` (b 3.5) and `assembly-vs-reference-sv` (b 2.1) are harder; these are David's 2 tasks.
+`kmer-genome-profile` (b 3.76) and `assembly-vs-reference-sv` (b 2.41), David's 2 tasks, are the hardest.
+The paper's own IRT fit (`final_paper/v1.1-timing/irt.py`, values above) differs slightly from `analyze.py`'s quadrature fit.
 
 ## Laptop vs cloud (Inkling 2 Mini)
 
@@ -81,11 +88,40 @@ Only `kmer-genome-profile` (b 3.5) and `assembly-vs-reference-sv` (b 2.1) are ha
 - **60-min re-run** of the laptop fails: stopped after 2 of 13 tasks (battery). cigar-consumption-ledger-c passed; assembly-vs-reference-sv still failed. Resume with `scripts/local/inkling_t60.sh`.
 - A Qwen3.8-27B laptop run (~6 tok/s) was started and stopped. Its partial results are not used.
 
+## Agent time: LLM inference vs tool execution (`timing.py`)
+
+Definitions (per trial, from the API request times and the trajectory timestamps, `scripts/cluster/add_timing.py`,
+applied the same way to every trial):
+- **LLM time:** the sum of the API request times, i.e. waiting for the inference endpoint (including queueing).
+- **Tool time:** from the model's answer to the next request: the commands running in the task container, including
+  the wait the agent itself asked for (the `duration` on each command).
+- **Other:** wall time minus both (agent overhead, retried requests, a request cut off at the time limit).
+
+Checked against the timing Anna's and Kuba's TimedTerminus2 agent recorded itself (345 trials): LLM and wall time
+identical, tool time 11% higher in the reconstruction because agent-side work between steps lands in tool time.
+All commands ran on the same CERIT cluster, so tool time is comparable between models; LLM time is model *plus*
+serving route (provider, GPU, load) and is "as deployed", not a property of the weights.
+
+Results (8,833 counted trials of the 45 included models):
+- **The LLM dominates:** 74% of all agent time (85% on solved trials); tool execution 24% (13%); other 3%.
+  Per model the LLM share ranges 31–97%.
+- **Tool time is mostly requested waiting:** the agents' own `duration` settings make up 79% of tool time.
+  Older models ask to wait much longer: Mistral Small 3.1 spends 33 s of tool time per command batch, Gemma 3 24 s,
+  Mistral Nemo 19 s, against 1.6–8 s for the 2026 models.
+- **A solved task takes a median 1.3 min** (IQR 0.7–2.6) and 6 LLM turns.
+- **Speed is only weakly related to accuracy:** task-adjusted time per solved task vs pass rate, Spearman −0.33 (42 models);
+  stronger models tend to be somewhat faster.
+- **Among the strongest models (pass ≥0.85, Fig. S2 of the paper)**, the fastest need about 0.55–0.75× the panel's typical
+  time (Inkling 2 Mini 0.55, Ergo 0.58, Qwen3.8-27B 0.68–0.72); the slowest are large eInfra models with slow LLM calls
+  (Kimi K3.1 Pro 3.8×, ~100 s per call; GLM-5.3 1.55×; DeepSeek V4.1 Flash 1.2×). Their tool time is among the lowest (0.3–0.45×).
+- **Same model, two routes:** Qwen3.8-27B via OpenRouter 0.68× and via eInfra 0.72×.
+
 ## Known caveats / TODO
 
 - **Release dates are proxies** (first OpenRouter listing / HF repo creation). Check against vendor announcements: Devstral Small 2, Qwen3.8-Flash-Next, Gemma 4 (eInfra variant assumed 31B), Mistral Medium 3.5 (no date).
 - **Sizes are missing** for the large eInfra models (GLM-5.3, GLM-5.3-Flash, Qwen3.8-Flash-Next, DeepSeek V4.1 Flash, Kimi K3.1 Pro, Ergo, Mistral Medium 3.5). They are left out of the size regressions.
-- **Few tasks missing for some models:** Qwen3-14B, Nemotron 3 Nano and Granite 4.2 8B miss 1 task; DeepSeek-V3 misses 3 (infra errors). See `model_summary.csv` → `missing_tasks`.
+- **No missing tasks** after phase 8; attempts per task still vary between models (1–5 per cell, see `counts_long.csv`).
 - **Different routes / providers and quantisations** (DeepInfra fp8 etc.); details in `notes/model-panel-candidates-2026-12.md`.
-- **Agent wrapper:** Anna and Kuba ran `TimedTerminus2`, we ran `terminus-2` plus reconstructed timing (`scripts/cluster/add_timing.py`). The agent logic is the same; tool-time numbers are approximate (±20%).
+- **Agent wrapper:** Anna and Kuba ran `TimedTerminus2`, we ran `terminus-2`. The agent logic is the same. The time
+  analysis recomputes timing the same way for all trials (see above), so it does not mix the two definitions.
 - **Figure labels** still overlap a little in dense clusters. The final figure needs manual label tuning or an inset.

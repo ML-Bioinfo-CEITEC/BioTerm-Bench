@@ -34,7 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RES = os.path.join(ROOT, "results_per_model")
 OUT = os.path.join(ROOT, "analysis")
 NEW = {"statgen-prs-b", "statgen-gwas-c", "statgen-qc-pca-c"}
-CTX_WORDS = ("maximum input length", "context length", "context_length", "maximum context", "too many tokens")
+CTX_WORDS = ("maximum input length", "context length", "context_length", "maximum context", "too many tokens",
+             "should not exceed max_num_tokens")  # DeepInfra wording, e.g. DeepSeek-V3 at 32k
 
 
 def tasks55():

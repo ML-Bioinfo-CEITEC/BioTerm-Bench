@@ -22,11 +22,11 @@ def ts(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def timing_for(trial_dir):
+def timing_for(trial_dir, force=False):
     r = json.load(open(os.path.join(trial_dir, "result.json")))
     ar = r.get("agent_result") or {}
     md = ar.get("metadata") or {}
-    if "timing" in md or not os.path.exists(os.path.join(trial_dir, "agent", "trajectory.json")):
+    if ("timing" in md and not force) or not os.path.exists(os.path.join(trial_dir, "agent", "trajectory.json")):
         return None, r
     api = md.get("api_request_times_msec") or []
     steps = [s for s in json.load(open(os.path.join(trial_dir, "agent", "trajectory.json")))["steps"]

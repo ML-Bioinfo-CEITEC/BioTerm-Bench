@@ -236,3 +236,7 @@ paper/*.synctex.gz
 # Local agent tooling and scratch output, not part of the benchmark.
 .omx/
 tmp/
+
+# large local artefacts (not in git)
+deposit/
+results_per_model/

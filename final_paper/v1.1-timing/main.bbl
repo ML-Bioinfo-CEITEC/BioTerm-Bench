@@ -1,0 +1,219 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{doi:\discretionary{}{}{}\begingroup
+  \urlstyle{rm}\Url}\fi
+\providecommand{\selectlanguage}[1]{\relax}
+\providecommand{\bibAnnoteFile}[1]{%
+  \IfFileExists{#1}{\begin{quotation}\noindent\textsc{Key:} #1\\
+  \textsc{Annotation:}\ \input{#1}\end{quotation}}{}}
+\providecommand{\bibAnnote}[2]{%
+  \begin{quotation}\noindent\textsc{Key:} #1\\
+  \textsc{Annotation:}\ #2\end{quotation}}
+
+\bibitem[{Bock and Aitkin(1981)}]{bock}
+Bock, R.~D. and Aitkin, M. (1981).
+\newblock Marginal maximum likelihood estimation of item parameters:
+  Application of an {EM} algorithm.
+\newblock \emph{Psychometrika} 46, 443--459.
+\newblock \doi{10.1007/BF02293801}
+\bibAnnoteFile{bock}
+
+\bibitem[{Choi et~al.(2020)Choi, Mak, and O'Reilly}]{choi}
+Choi, S.~W., Mak, T. S.-H., and O'Reilly, P.~F. (2020).
+\newblock Tutorial: A guide to performing polygenic risk score analyses.
+\newblock \emph{Nat. Protoc.} 15, 2759--2772.
+\newblock \doi{10.1038/s41596-020-0353-1}
+\bibAnnoteFile{choi}
+
+\bibitem[{{e-INFRA CZ}(2026)}]{einfra2026}
+{e-INFRA CZ} (2026).
+\newblock \emph{National {LLM} service hosted at {CERIT-SC} surpasses 100
+  billion tokens processed}.
+\newblock In Czech.
+  \href{https://www.e-infra.cz/novinky/narodni-llm-sluzba-hostovana-v-ceritsc-prekonala-hranici-100-miliard-zpracovanych-tokenu}{e-INFRA
+  CZ news}
+\bibAnnoteFile{einfra2026}
+
+\bibitem[{Fa et~al.(2026)Fa, \v{C}uljak, Pand\v{z}a, and
+  \v{C}upi\'{c}}]{bioagent}
+Fa, D., \v{C}uljak, M., Pand\v{z}a, B., and \v{C}upi\'{c}, M. (2026).
+\newblock {BioAgent Bench}: An {AI} agent evaluation suite for bioinformatics.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning} (PMLR), vol. 306 of \emph{Proceedings of Machine Learning
+  Research}, 28566--28583.
+\newblock \url{https://proceedings.mlr.press/v306/fa26a.html}
+\bibAnnoteFile{bioagent}
+
+\bibitem[{Gaye et~al.(2014)Gaye, Marcon, Isaeva, LaFlamme, Turner, Jones
+  et~al.}]{shield}
+Gaye, A., Marcon, Y., Isaeva, J., LaFlamme, P., Turner, A., Jones, E.~M.,
+  et~al. (2014).
+\newblock {DataSHIELD}: Taking the analysis to the data, not the data to the
+  analysis.
+\newblock \emph{Int. J. Epidemiol.} 43, 1929--1944.
+\newblock \doi{10.1093/ije/dyu188}
+\bibAnnoteFile{shield}
+
+\bibitem[{Hou et~al.(2026)Hou, Wang, Xiang, Long, Zhou, and Meng}]{hou}
+Hou, Y., Wang, J., Xiang, K., Long, Q., Zhou, Y., and Meng, Z. (2026).
+\newblock {BioFlowBench}: A comprehensive benchmark for evaluating
+  bioinformatics tool-use capabilities of {LLMs} and agents.
+\newblock In \emph{Proceedings of the 32nd ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining} (ACM), vol.~2, 9059--9070.
+\newblock \doi{10.1145/3770855.3817576}
+\bibAnnoteFile{hou}
+
+\bibitem[{Li et~al.(2026)Li, Shringarpure, Wong, and Ho}]{li2026genebenchpro}
+Li, J., Shringarpure, S., Wong, E., and Ho, A. (2026).
+\newblock {GeneBench-Pro}: Evaluating multistage statistical reasoning in
+  genomics, quantitative biology, and translational biomedicine.
+\newblock \emph{bioRxiv preprint} \doi{10.64898/2026.06.29.735386}
+\bibAnnoteFile{li2026genebenchpro}
+
+\bibitem[{Luo et~al.(2026)Luo, Jia, Xiong, Li, Guo, Yu et~al.}]{luo}
+Luo, E., Jia, J., Xiong, Y., Li, X., Guo, X., Yu, B., et~al. (2026).
+\newblock Benchmarking {AI} scientists for omics data-driven biological
+  discovery.
+\newblock \emph{Bioinformatics} 42, btag227.
+\newblock \doi{10.1093/bioinformatics/btag227}
+\bibAnnoteFile{luo}
+
+\bibitem[{Maia~Polo et~al.(2024)Maia~Polo, Weber, Choshen, Sun, Xu, and
+  Yurochkin}]{polo}
+Maia~Polo, F., Weber, L., Choshen, L., Sun, Y., Xu, G., and Yurochkin, M.
+  (2024).
+\newblock {tinyBenchmarks}: Evaluating {LLMs} with fewer examples.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning} (PMLR), vol. 235 of \emph{Proceedings of Machine Learning
+  Research}, 34303--34326.
+\newblock \url{https://proceedings.mlr.press/v235/maia-polo24a.html}
+\bibAnnoteFile{polo}
+
+\bibitem[{Marees et~al.(2018)Marees, de~Kluiver, Stringer, Vorspan, Curis,
+  Marie-Claire et~al.}]{marees}
+Marees, A.~T., de~Kluiver, H., Stringer, S., Vorspan, F., Curis, E.,
+  Marie-Claire, C., et~al. (2018).
+\newblock A tutorial on conducting genome-wide association studies: Quality
+  control and statistical analysis.
+\newblock \emph{Int. J. Methods Psychiatr. Res.} 27, e1608.
+\newblock \doi{10.1002/mpr.1608}
+\bibAnnoteFile{marees}
+
+\bibitem[{McCaw et~al.(2020)McCaw, Lane, Saxena, Redline, and Lin}]{mccaw}
+McCaw, Z.~R., Lane, J.~M., Saxena, R., Redline, S., and Lin, X. (2020).
+\newblock Operating characteristics of the rank-based inverse normal
+  transformation for quantitative trait analysis in genome-wide association
+  studies.
+\newblock \emph{Biometrics} 76, 1262--1272.
+\newblock \doi{10.1111/biom.13214}
+\bibAnnoteFile{mccaw}
+
+\bibitem[{Merrill et~al.(2026)Merrill, Shaw, Carlini, Li, Raj, Bercovich
+  et~al.}]{terminal}
+Merrill, M.~A., Shaw, A.~G., Carlini, N., Li, B., Raj, H., Bercovich, I.,
+  et~al. (2026).
+\newblock {Terminal-Bench}: Benchmarking agents on hard, realistic tasks in
+  command line interfaces.
+\newblock \emph{arXiv preprint} arXiv:2601.11868.
+\newblock \doi{10.48550/arXiv.2601.11868}
+\bibAnnoteFile{terminal}
+
+\bibitem[{Mitchener et~al.(2025)Mitchener, Laurent, Tenmann, Narayanan,
+  Wellawatte, White et~al.}]{bix}
+Mitchener, L., Laurent, J.~M., Tenmann, B., Narayanan, S., Wellawatte, G.~P.,
+  White, A., et~al. (2025).
+\newblock {BixBench}: A comprehensive benchmark for {LLM}-based agents in
+  computational biology.
+\newblock \emph{arXiv preprint} arXiv:2503.00096.
+\newblock \doi{10.48550/arXiv.2503.00096}
+\bibAnnoteFile{bix}
+
+\bibitem[{{National Institutes of Health}(2025)}]{nih2025genomicai}
+{National Institutes of Health} (2025).
+\newblock \emph{Protecting Human Genomic Data when Developing Generative
+  Artificial Intelligence Tools and Applications}.
+\newblock Notice NOT-OD-25-081, National Institutes of Health.
+\newblock
+  \url{https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-081.html}
+\bibAnnoteFile{nih2025genomicai}
+
+\bibitem[{Nixon et~al.(2026)Nixon, Wright, Kovalchuk, Wu, Danka, Boyd
+  et~al.}]{nixon2026nocloud}
+Nixon, M., Wright, L., Kovalchuk, Y., Wu, A. F.-W., Danka, M., Boyd, A., et~al.
+  (2026).
+\newblock Agentic coding without the cloud: Evaluating open-weight large
+  language models on longitudinal data preparation tasks.
+\newblock \emph{arXiv preprint} arXiv:2607.21482.
+\newblock \doi{10.48550/arXiv.2607.21482}
+\bibAnnoteFile{nixon2026nocloud}
+
+\bibitem[{{OpenSAFELY}(2026)}]{opensafely}
+{OpenSAFELY} (2026).
+\newblock \emph{Review process for release requests}.
+\newblock Documentation accessed 14 December 2026.
+  \url{https://docs.opensafely.org/outputs/output-checking/}
+\bibAnnoteFile{opensafely}
+
+\bibitem[{Priv{\'e} et~al.(2020)Priv{\'e}, Luu, Blum, McGrath, and
+  Vilhj{\'a}lmsson}]{prive}
+Priv{\'e}, F., Luu, K., Blum, M. G.~B., McGrath, J.~J., and Vilhj{\'a}lmsson,
+  B.~J. (2020).
+\newblock Efficient toolkit implementing best practices for principal component
+  analysis of population genetic data.
+\newblock \emph{Bioinformatics} 36, 4449--4457.
+\newblock \doi{10.1093/bioinformatics/btaa520}
+\bibAnnoteFile{prive}
+
+\bibitem[{Shaked and Nagisetty(2026)}]{omics}
+Shaked, G. and Nagisetty, S. (2026).
+\newblock {OmicsBench}: A long-horizon multi-turn benchmark of {AI} agents on
+  research-study-scale bioinformatics.
+\newblock \emph{arXiv preprint} arXiv:2610.21074.
+\newblock \doi{10.48550/arXiv.2610.21074}
+\bibAnnoteFile{omics}
+
+\bibitem[{Shringarpure and Bustamante(2015)}]{beacons}
+Shringarpure, S.~S. and Bustamante, C.~D. (2015).
+\newblock Privacy risks from genomic data-sharing beacons.
+\newblock \emph{Am. J. Hum. Genet.} 97, 631--646.
+\newblock \doi{10.1016/j.ajhg.2015.09.010}
+\bibAnnoteFile{beacons}
+
+\bibitem[{Tang et~al.(2024)Tang, Qian, Gao, Chen, Chen, and
+  Gerstein}]{tang2024biocoder}
+Tang, X., Qian, B., Gao, R., Chen, J., Chen, X., and Gerstein, M.~B. (2024).
+\newblock {BioCoder}: A benchmark for bioinformatics code generation with large
+  language models.
+\newblock \emph{Bioinformatics} 40, i266--i276.
+\newblock \doi{10.1093/bioinformatics/btae230}
+\bibAnnoteFile{tang2024biocoder}
+
+\bibitem[{{Terminal-Bench-Science Team}(2026)}]{tbscience}
+[Dataset] {Terminal-Bench-Science Team} (2026).
+\newblock {Terminal-Bench-Science}: Evaluating {AI} agents on research
+  workflows across scientific domains.
+\newblock Zenodo, version 0.1.0.
+\newblock \doi{10.5281/zenodo.22110254}
+\bibAnnoteFile{tbscience}
+
+\bibitem[{Yao et~al.(2025)Yao, Shinn, Razavi, and Narasimhan}]{yao}
+Yao, S., Shinn, N., Razavi, P., and Narasimhan, K. (2025).
+\newblock {$\tau$-bench}: A benchmark for tool-agent-user interaction in
+  real-world domains.
+\newblock In \emph{International Conference on Learning Representations}.
+\newblock \url{https://openreview.net/forum?id=roNSXZpUDN}
+\bibAnnoteFile{yao}
+
+\bibitem[{Zhang et~al.(2026)Zhang, Jin, Syrgkanis, and Kakade}]{zhang}
+Zhang, H., Jin, J., Syrgkanis, V., and Kakade, S.~M. (2026).
+\newblock Prescriptive scaling reveals the evolution of language model
+  capabilities.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning} (PMLR), vol. 306 of \emph{Proceedings of Machine Learning
+  Research}, 156084--156114.
+\newblock \url{https://proceedings.mlr.press/v306/zhang26by.html}
+\bibAnnoteFile{zhang}
+
+\end{thebibliography}
