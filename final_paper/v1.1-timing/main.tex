@@ -1,0 +1,120 @@
+\documentclass[utf8]{FrontiersinHarvard}
+\usepackage[T1]{fontenc}
+\usepackage{url,hyperref,lineno,microtype,subcaption}
+\usepackage[onehalfspacing]{setspace}
+\hypersetup{hidelinks,pdftitle={BioTerm-Bench | Brief Research Report}}
+\def\keyFont{\fontsize{8}{11}\helveticabold}
+\def\firstAuthorLast{Working draft}
+\def\Authors{Author list pending}
+\def\Address{Affiliations pending}
+\def\corrAuthor{To be confirmed}
+\def\corrEmail{}
+\setlength{\headheight}{20pt}
+\raggedbottom
+\begin{document}
+\onecolumn
+\firstpage{1}
+\linenumbers
+\title[BioTerm-Bench]{\makebox[\linewidth][l]{BioTerm-Bench: A Harbor-Compatible Benchmark}\\\makebox[\linewidth][l]{for Tracking Open-Model Progress on Terminal}\\Bioinformatics Tasks}
+
+\author[\firstAuthorLast]{\Authors}
+\address{}
+\correspondance{}
+\extraAuth{}
+{\setlength{\parindent}{0pt}\maketitle}
+
+\begin{abstract}
+\section{}
+Can a language model help with your everyday bioinformatics and statistical genetics analyses? For a surprising range of tasks, the answer is already yes. And increasingly, a small, open-weight model running on ordinary hardware is enough. To measure how reliably language models can assist with these analyses, we developed BioTerm-Bench~v1, a collection of 55 command-line tasks ranging from converting genome annotations and normalising gene expression counts to testing genetic associations and calculating polygenic scores. An agent gives each language model the tools to inspect files, run commands and correct mistakes. The resulting files are automatically checked against reference solutions. We tested 45 hosted configurations. Among the 38 with both measures, release date predicted success better than model size. Among models with up to 40 billion parameters, the median pass rate rose from 14.5\% for 2025 releases to 81.9\% for 2026 releases. Devstral Small 2507 passed 16.1\% of attempts and its December successor, Devstral Small 2, passed 67.6\%. In 2026, one deployment of Qwen3.8-27B passed 95.9\%. On a laptop, four-bit Inkling 2 Mini completed 48 of 55 tasks after one retry of up to 60 minutes on failed tasks. Item response theory identified two tasks as particularly difficult even for the strongest models. Among the eight hosted configurations with pass rates above 95\%, estimating genome properties from sequencing reads and detecting structural variants in a draft assembly together accounted for 61\% of all failures.
+
+\tiny\keyFont{\section{Keywords:} bioinformatics, computational genomics, language models, statistical genetics, benchmarking, local inference}
+\end{abstract}
+
+\section{Introduction}
+
+A great deal of bioinformatics is not discovery. It is converting exon coordinates from GTF to BED, checking whether a BAM file is sorted by coordinate, extracting allele frequencies from a VCF or normalising read counts to transcripts per million. Much of this work is precisely specified, tedious and easy to get subtly wrong. If an exon starts at position 101 in a GTF file, its start in BED should be 100. Both values can pass unnoticed through the rest of the pipeline. Where can a large language model (LLM) agent help with this work and how often will it get the answer right?
+
+Several benchmarks have recently been developed to evaluate LLMs and LLM agents in bioinformatics. They differ substantially in what they ask a model to do and how they assess its success. Some evaluate the ability to write correct code, others test whether an agent can execute an entire bioinformatics pipeline, and still others ask whether it can draw biologically meaningful conclusions from experimental data. These are distinct, although complementary, capabilities.
+
+At the level of a single function, BioCoder runs generated code and a reference implementation on the same inputs and compares their behaviour \citep{tang2024biocoder}. At the level of a workflow, BioFlowBench uses compact synthetic datasets to test whether agents can assemble a pipeline correctly and run it efficiently \citep{hou}. BioAgent Bench tests the robustness of complete pipelines by introducing corrupted inputs or misleading files. An LLM grades how far the analysis progressed and whether the result is valid \citep{bioagent}. OmicsBench follows an analysis across successive requests. Each step has an answer key, making it possible to measure how errors propagate and whether feedback helps an agent recover \citep{omics}.
+
+Other benchmarks focus on biological interpretation. BixBench asks agents to explore real biological datasets and answer open-ended questions about their findings \citep{bix}. BAISBench tests whether agents can assign cell types in agreement with experts and answer multiple-choice questions about findings from published single-cell studies \citep{luo}.
+
+For the routine work that precedes interpretation, we took inspiration from Terminal-Bench \citep{terminal}. In Terminal-Bench, an agent connects an LLM to a working command line. The agent executes the model's commands and returns their output, so the model can inspect unfamiliar files, diagnose errors and try again. Automated tests then check the result. This approach suits bioinformatics because the next tool in a pipeline often requires a precisely defined input. In the exon example, a single shell command and a Python script can produce equally valid BED files. A test that compares every interval with a reference accepts either solution and catches a one-base error even when the command ran successfully.
+
+Terminal-Bench-Science applies this approach to challenging research workflows across disciplines \citep{tbscience}. For a laboratory studying complex traits, a seemingly small error in data harmonisation can change the result. If a scoring file assigns a weight to one allele and the target cohort records the dosage of the other, applying the weight directly reverses the direction of that variant's contribution to the score. Can a model running on the institution's own hardware reliably harmonise alleles and calculate a polygenic score in a single attempt? Local execution matters when access agreements restrict where individual-level genotypes can be processed \citep{shield,nih2025genomicai}. A score averaged across disciplines gives little guidance on allele harmonisation. A successful demonstration on a hosted service leaves open whether a local installation can finish the job in time.
+
+We developed BioTerm-Bench so that laboratories can test the tasks they perform most often on the hardware they have. Each of its 55 tasks can be run independently, with fixed input files, a time limit and a local program that checks the output against a reference. Three tasks address common steps in complex trait studies. They ask the agent to project study samples onto reference principal components, test genetic associations while adjusting for covariates, and calculate the additional variation in a trait explained by a polygenic score. The fixed checks let us compare successive generations of models, examine the roles of release date and model size, and identify tasks on which even strong models remain unreliable. Finally, we asked whether an agent could complete these analyses on a laptop with both the model and the bioinformatics tools running locally.
+
+\input{results}
+
+\section{Discussion}
+
+\subsection{Which tasks are worth delegating?}
+
+Our results suggest three groups of tasks. On the first, the strongest configurations succeed on every attempt, and a researcher can delegate the work with the routine checks they would apply to a colleague's output. On the second, strong configurations usually succeed but repeated attempts disagree. Such tasks can be delegated only if checking is planned in advance, for example by asking the agent to return the intermediate results on which its answer depends. A single successful run says little about the next one \citep{yao}, and a researcher faced with two different answers has no answer key. The third group still defeats most configurations and warrants close expert supervision.
+
+With a median of 1.3 minutes per successful hosted attempt, verification and correction may account for much of the time spent by the researcher. A crossover study in which bioinformaticians complete matched tasks with and without an agent could measure the time to a verified result and how often errors escape review.
+
+\subsection{Can a researcher ask a question without seeing individual genomes?}
+
+Suppose a group has developed a polygenic score for a quantitative trait. Its collaborators at a second institution hold a suitable cohort, but the first group cannot inspect individual genotypes or phenotypes. The researchers want to know how much additional variation the score explains after adjustment for age, sex and population structure. This is precisely the question posed by our polygenic scoring task.
+
+Distributed analysis systems such as DataSHIELD already allow researchers to analyse data held at other institutions \citep{shield}. Local language models have also been evaluated for preparing longitudinal cohort data \citep{nixon2026nocloud}. An agent could connect these two ideas by adapting an agreed analysis to each cohort's file formats, identifiers and allele conventions.
+
+With approval from the data custodian, the agent could run inside the institution's secure environment with access limited to the required records and tools. The researcher could review the proposed code on synthetic data. Individual scores, prompts and execution logs would stay inside the institution. Independent reviewers would consider the disclosure risk across current and previous requests and determine whether the estimated gain in $R^2$, its uncertainty and a description of the analysis could be released. OpenSAFELY provides a precedent for independent review of research outputs \citep{opensafely}.
+
+Even a series of yes-or-no answers about genetic variants can reveal whether an individual belongs to a cohort \citep{beacons}. A future benchmark could use simulated cohorts to test whether a system answers permitted questions accurately and withholds results that would disclose information, including through combinations of requests. Our laptop experiment demonstrated local execution. We did not test confidentiality.
+
+\subsection{Limitations and future directions}
+
+We evaluated a selected panel of related models with one agent. Release dates approximate availability, and parameter counts capture neither training effort nor serving conditions \citep{zhang}. Budget exclusions, missing sizes and unequal replication further limit inference about the causes of progress.
+
+A further extension would vary how much guidance the agent receives. Our GWAS task specifies when to transform the phenotype. Transforming it before covariate adjustment and transforming the residuals afterwards can yield tests with different power \citep{mccaw}. Paired tasks could ask the agent first to implement a specified analysis and then to choose and justify a method for a different cohort. This would connect the execution skills measured here with the scientific judgement explored by GeneBench-Pro \citep{li2026genebenchpro}.
+
+\section*{Data availability statement}
+The project repository is \url{https://github.com/ML-Bioinfo-CEITEC/BioTerm-Bench}. Deposition of the final analysis snapshot and trial records is pending.
+
+\section*{Author contributions}
+Individual contributions and author approval are pending.
+
+\section*{Funding}
+Funding sources and grant numbers await confirmation.
+
+\section*{Conflict of interest}
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+\section*{Acknowledgments}
+This work was supported by the Ministry of Education, Youth and Sports of the Czech Republic through the e-INFRA CZ (ID:90254), which provided both the national LLM service and the CERIT-SC Kubernetes cluster. We thank Hugging Face for USD 401 in free credits, which we used for model inference. OpenAI Codex (GPT-6, OpenAI, \url{https://openai.com/codex/}) and Claude Code (Claude Opus 5.5, Anthropic, \url{https://claude.com/claude-code}) were used for AI-assisted coding, literature searches, numerical checks, figure preparation and text editing. The authors reviewed all outputs and take full responsibility for the content of this article.
+
+\section*{Supplementary material}
+The supplement describes task design, grading, exclusions and sensitivity analyses. Figure S1 shows task difficulty and discrimination, Figure S2 compares the speed of the strongest configurations and Figure S3 compares Inkling 2 Mini on the laptop and through a hosted service. Tables S1--S4 report model characteristics, execution details, regression estimates and individual task outcomes.
+
+\bibliographystyle{Frontiers-Harvard}
+\bibliography{references}
+
+\nolinenumbers
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figure1.pdf}
+\caption{\textbf{Pass rate by approximate release date.} Each point represents a hosted configuration with a date proxy (44 of 45). The colours and shapes indicate total parameters in billions. The unverified group includes the unidentified Gemma variant. Mistral Medium 3.5 lacks a date. Labels at the right identify four selected configurations of at most 40B parameters released from August 2026. Other points at similar dates and rates can overlap. Table S1 gives every numerator and denominator.}\label{fig:date}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figure2.pdf}
+\caption{\textbf{Estimated ability of the 45 hosted configurations.} Points are posterior means on the item response scale. Lines show central 95\% posterior intervals conditional on the fitted task parameters. Zero marks the centre of the reference distribution. Rows are ordered by the point estimates. Closely spaced estimates do not establish a reliable ordering.}\label{fig:ability}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figure3.pdf}
+\caption{\textbf{Observed success on each task.} Rows follow Figure~\ref{fig:ability}. Columns run from lower to higher fitted difficulty. Each cell gives the fraction of counted attempts that passed, with one to five attempts per cell. Every combination was observed. Purple labels identify the three statistical-genetics tasks. The fit determines the ordering only.}\label{fig:matrix}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.92\linewidth]{figure4.pdf}
+\caption{\textbf{Where the agent spent its time on passed attempts.} Bars give the mean minutes per passed attempt spent waiting for the language model, running commands in the task container (including waits requested by the agent) and on other agent activity. The 42 hosted configurations with at least five passed attempts are ordered by pass rate, which follows the service (eInfra, e-INFRA CZ; OR, OpenRouter; HFR, Hugging Face Inference Providers; HF-EP, our Hugging Face Inference Endpoints). Each mean covers only the tasks that the configuration passed, so weaker configurations are averaged over easier tasks.}\label{fig:time}
+\end{figure}
+\end{document}

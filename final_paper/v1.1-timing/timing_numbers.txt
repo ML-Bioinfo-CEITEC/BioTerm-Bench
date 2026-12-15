@@ -1,0 +1,34 @@
+configurations 45, counted attempts 8833, passed 5423
+share all: llm 0.736 tool 0.240 other 0.026
+share passed: llm 0.851 tool 0.132
+requested wait / tool: 0.791
+passed attempt: median 1.29 min, IQR 0.73-2.57, median turns 6
+llm share per config: median 0.728 range 0.311-0.965
+spearman rel total vs rate (n=42): -0.33; llm -0.26; tool -0.29
+
+strong configurations (rel total, lo, hi, rel llm, rel tool, mean min, llm s/call, tool s/batch):
+  Inkling 2 Mini               0.904 0.55 [0.50,0.59] llm 0.41 tool 1.82 mean 1.39 7.8s/call 8.0s/batch
+  Ergo                         0.986 0.58 [0.54,0.63] llm 0.64 tool 0.44 mean 1.42 10.7s/call 2.5s/batch
+  Qwen3.8-27B (OpenRouter)     0.927 0.68 [0.63,0.73] llm 0.67 tool 0.92 mean 1.59 11.5s/call 7.5s/batch
+  Qwen3.8-27B (eInfra)         0.959 0.72 [0.66,0.77] llm 0.72 tool 0.84 mean 1.71 11.8s/call 5.3s/batch
+  Muse Glimmer 30B             0.936 0.72 [0.66,0.78] llm 0.75 tool 0.91 mean 1.43 6.9s/call 2.2s/batch
+  GLM-5.3-Flash                0.955 0.74 [0.68,0.80] llm 0.84 tool 0.42 mean 1.87 19.5s/call 3.9s/batch
+  Qwen4-35B-A3B                0.955 0.75 [0.69,0.81] llm 0.65 tool 1.77 mean 1.83 11.5s/call 7.6s/batch
+  Qwen3.6-27B                  0.946 0.76 [0.70,0.82] llm 0.78 tool 0.75 mean 1.68 19.0s/call 6.2s/batch
+  Qwen3.8-Flash-Next           0.964 0.76 [0.70,0.82] llm 0.68 tool 1.71 mean 1.90 12.3s/call 7.1s/batch
+  DaisyRose-27B                0.946 0.81 [0.74,0.87] llm 0.79 tool 1.17 mean 1.86 13.0s/call 6.5s/batch
+  Flint v1.1                   0.850 1.05 [0.96,1.14] llm 1.08 tool 1.34 mean 2.57 11.6s/call 5.5s/batch
+  DeepSeek V4.1 Flash          0.964 1.22 [1.13,1.32] llm 1.47 tool 0.32 mean 2.78 33.0s/call 1.6s/batch
+  Qwen3.5-27B                  0.874 1.35 [1.24,1.46] llm 1.50 tool 0.97 mean 2.81 23.6s/call 7.0s/batch
+  GLM-5.3                      0.955 1.55 [1.44,1.68] llm 1.86 tool 0.36 mean 3.52 44.5s/call 4.7s/batch
+  Mistral Medium 3.5           0.895 1.96 [1.81,2.13] llm 2.20 tool 1.52 mean 4.48 27.4s/call 4.2s/batch
+  Kimi K3.1 Pro                0.982 3.82 [3.54,4.13] llm 4.68 tool 0.30 mean 7.29 100.4s/call 6.8s/batch
+
+tool s/batch, top and 2026 range:
+  Mistral Small 3.1 24B        2025-03-17 33.2
+  Gemma 3 27B                  2025-03-12 24.1
+  Mistral Nemo 12B             2024-07-19 18.8
+  Mistral Small 3.2 24B        2025-06-20 13.6
+  Qwen3-32B                    2025-04-28 11.8
+  2026 releases: 1.6-8.0, median 5.4 (n=26)
+  pre-2026 releases: 1.8-33.2, median 11.1 (n=18)

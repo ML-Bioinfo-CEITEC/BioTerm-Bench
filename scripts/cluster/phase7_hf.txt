@@ -1,0 +1,10 @@
+# model:budget:job:mode:prefixes (one endpoint at a time, in this order)
+gemma-4-12b-it:5:hf-gemma-4-12b-it-k1-20261213-a3:full:-
+devstral-small-2-2512:5:hf-devstral-small-2-2512-k1-20261211-a3:full:-
+gemma-4-12b-it:5:hf-gemma-4-12b-it-k1-20261213-a4:full:-
+devstral-small-2-2512:5:hf-devstral-small-2-2512-k1-20261211-a4:full:-
+flint-v1.1:5:hf-flint-v1.1-k1-20261212-f7:fill4:hf-flint-v1.1-k1-20261212
+qwen3-30b-a3b-thinking-2507:3:hf-qwen3-30b-a3b-thinking-2507-k1-20261211-f7:fill2:hf-qwen3-30b-a3b-thinking-2507-k1-20261211
+magistral-small-2509:3:hf-magistral-small-2509-k1-20261211-f7:fill2:hf-magistral-small-2509-k1-20261211
+gemma-4-e4b-it:3:hf-gemma-4-e4b-it-k1-20261213-f7:fill2:hf-gemma-4-e4b-it-k1-20261213
+mistral-small-3.1-24b-2503:5:hf-mistral-small-3.1-24b-2503-k1-20261211-f7:fill2:hf-mistral-small-3.1-24b-2503-k1-20261211

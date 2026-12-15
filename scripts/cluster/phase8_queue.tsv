@@ -1,0 +1,26 @@
+# lane	mode	model_arg	api_base	base_jobs_or_prefixes	job	k	max_tokens	price_key
+EINFRA	list	openai/gpt-oss-120b	https://llm.ai.e-infra.cz/v1	-	einfra-gpt-oss-120b-k4-v11new-f8	1	0	-
+TOKEN	fill4	openai/deepseek-ai/DeepSeek-V3:deepinfra	https://router.huggingface.co/v1	hfr-deepseek-ai-deepseek-v3-deepinfra-k1-20261213	hfr-deepseek-ai-deepseek-v3-deepinfra-k1-20261213-f8a	1	32768	deepseek-ai/DeepSeek-V3:deepinfra
+TOKEN	fill4	openai/openai/gpt-oss-20b:coreweave	https://router.huggingface.co/v1	hfr-openai-gpt-oss-20b-coreweave-k1-20261211	hfr-openai-gpt-oss-20b-coreweave-k1-20261211-f8a	1	32768	openai/gpt-oss-20b:coreweave
+TOKEN	list	openai/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16:nebius	https://router.huggingface.co/v1	-	hfr-nvidia-nvidia-nemotron-3-nano-30b-a3b-bf16-nebius-k1-20261211-f8l	3	32768	nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16:nebius
+TOKEN	fill4	openai/Qwen/Qwen3-30B-A3B-Instruct-2507:nebius	https://router.huggingface.co/v1	hfr-qwen-qwen3-30b-a3b-instruct-2507-nebius-k1-20261211	hfr-qwen-qwen3-30b-a3b-instruct-2507-nebius-k1-20261211-f8a	1	32768	Qwen/Qwen3-30B-A3B-Instruct-2507:nebius
+TOKEN	fill4	openai/Qwen/Qwen3.5-9B:deepinfra	https://router.huggingface.co/v1	hfr-qwen-qwen3-5-9b-deepinfra-k1-20261211	hfr-qwen-qwen3-5-9b-deepinfra-k1-20261211-f8a	1	32768	Qwen/Qwen3.5-9B:deepinfra
+TOKEN	list	openai/ibm-granite/granite-4.2-8b:coreweave	https://router.huggingface.co/v1	-	hfr-ibm-granite-granite-4-2-8b-coreweave-k1-20261211-f8l	3	32768	ibm-granite/granite-4.2-8b:coreweave
+TOKEN	list	openai/ibm-granite/granite-4.2-8b:coreweave	https://router.huggingface.co/v1	-	hfr-ibm-granite-granite-4-2-8b-coreweave-k1-20261211-f8m	1	32768	ibm-granite/granite-4.2-8b:coreweave
+TOKEN	fill2	openai/google/gemma-3-27b-it:deepinfra	https://router.huggingface.co/v1	hfr-google-gemma-3-27b-it-deepinfra-k1-20261211	hfr-google-gemma-3-27b-it-deepinfra-k1-20261211-f8a	1	32768	google/gemma-3-27b-it:deepinfra
+TOKEN	full	openrouter/mistralai/mistral-nemo	-	-	or-mistralai-mistral-nemo-k1-20261211-a3	1	32768	mistralai/mistral-nemo
+TOKEN	full	openrouter/mistralai/mistral-small-3.2-24b-instruct	-	-	or-mistralai-mistral-small-3-2-24b-instruct-k1-20261211-a3	1	32768	mistralai/mistral-small-3.2-24b-instruct
+TOKEN	full	openrouter/qwen/qwen3-14b	-	-	or-qwen-qwen3-14b-k1-20261211-a3	1	32768	qwen/qwen3-14b
+TOKEN	full	openrouter/qwen/qwen3-30b-a3b	-	-	or-qwen-qwen3-30b-a3b-k1-20261211-a3	1	32768	qwen/qwen3-30b-a3b
+TOKEN	full	openai/Qwen/Qwen3-32B:deepinfra	https://router.huggingface.co/v1	-	hfr-qwen-qwen3-32b-deepinfra-k1-20261211-a3	1	16384	Qwen/Qwen3-32B:deepinfra
+TOKEN	full	openai/meta-llama/Llama-3.3-70B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-meta-llama-llama-3-3-70b-instruct-deepinfra-k1-20261213-a3	1	32768	meta-llama/Llama-3.3-70B-Instruct:deepinfra
+TOKEN	full	openai/Qwen/Qwen2.5-72B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-qwen-qwen2-5-72b-instruct-deepinfra-k1-20261213-a3	1	8192	Qwen/Qwen2.5-72B-Instruct:deepinfra
+TOKEN	full	openai/google/gemma-3-27b-it:deepinfra	https://router.huggingface.co/v1	-	hfr-google-gemma-3-27b-it-deepinfra-k1-20261211-a3	1	32768	google/gemma-3-27b-it:deepinfra
+TOKEN	fill4	openai/Qwen/Qwen3-30B-A3B-Instruct-2507:nebius	https://router.huggingface.co/v1	hfr-qwen-qwen3-30b-a3b-instruct-2507-nebius-k1-20261211	hfr-qwen-qwen3-30b-a3b-instruct-2507-nebius-k1-20261211-f8b	1	32768	Qwen/Qwen3-30B-A3B-Instruct-2507:nebius
+TOKEN	full	openai/Qwen/Qwen3-32B:deepinfra	https://router.huggingface.co/v1	-	hfr-qwen-qwen3-32b-deepinfra-k1-20261211-a4	1	16384	Qwen/Qwen3-32B:deepinfra
+TOKEN	full	openai/meta-llama/Llama-3.3-70B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-meta-llama-llama-3-3-70b-instruct-deepinfra-k1-20261213-a4	1	32768	meta-llama/Llama-3.3-70B-Instruct:deepinfra
+TOKEN	full	openai/Qwen/Qwen2.5-72B-Instruct:deepinfra	https://router.huggingface.co/v1	-	hfr-qwen-qwen2-5-72b-instruct-deepinfra-k1-20261213-a4	1	8192	Qwen/Qwen2.5-72B-Instruct:deepinfra
+TOKEN	full	openrouter/mistralai/mistral-nemo	-	-	or-mistralai-mistral-nemo-k1-20261211-a4	1	32768	mistralai/mistral-nemo
+TOKEN	full	openrouter/mistralai/mistral-small-3.2-24b-instruct	-	-	or-mistralai-mistral-small-3-2-24b-instruct-k1-20261211-a4	1	32768	mistralai/mistral-small-3.2-24b-instruct
+TOKEN	full	openrouter/qwen/qwen3-14b	-	-	or-qwen-qwen3-14b-k1-20261211-a4	1	32768	qwen/qwen3-14b
+TOKEN	full	openrouter/qwen/qwen3-30b-a3b	-	-	or-qwen-qwen3-30b-a3b-k1-20261211-a4	1	32768	qwen/qwen3-30b-a3b

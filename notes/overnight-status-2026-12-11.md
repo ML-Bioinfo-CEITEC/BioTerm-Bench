@@ -305,3 +305,6 @@
 
 ## 21:23 hourly check
 - Still idle: controller pod only (endpoints checked 21:08: none).
+
+## 22:23 hourly check
+- Idle: controller pod only, no HF endpoints. All runs finished; final model set merged (PR #4).

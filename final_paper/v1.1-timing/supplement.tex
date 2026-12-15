@@ -1,0 +1,225 @@
+\documentclass[utf8]{frontiers_suppmat}
+\usepackage[T1]{fontenc}
+\usepackage{url,hyperref,lineno,microtype,longtable,booktabs}
+\usepackage[onehalfspacing]{setspace}
+\hypersetup{hidelinks,pdftitle={BioTerm-Bench v1 | Supplementary Material}}
+\setlength{\headheight}{20pt}
+\raggedbottom
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\onecolumn
+\firstpage{1}
+\title[Supplementary Material]{{\helveticaitalic{Supplementary Material}}}
+{\setlength{\parindent}{0pt}\maketitle}
+
+\section{Supplementary methods}
+
+\subsection{Task set and selection}
+
+BioTerm-Bench v1 is the first public version planned for the 55-task set. An unpublished development set supplied 50 of these tasks. The selection procedure used a pilot one-parameter logistic model to favour informative items, considered difficulty and the relationship between item and remaining-task scores, and limited duplication within task families. The evaluation uses new runs. Two additional tasks broaden the range of genomic inference. One asks for estimates of genome size, heterozygosity and coverage from canonical 21-mer spectra of unassembled reads. The other requires a table of structural differences of at least 100 base pairs between a draft assembly and a circular reference, together with the inserted sequences in reference orientation.
+
+We screened ten synthetic statistical-genetics problems using Qwen3.6-27B, Granite 4.2 8B and GLM-4.7-Flash. The selected problems cover three stages of complex-trait analysis. The screen informed task selection and clarification of input identifiers and grader behaviour. It is separate from the reported panel. Genotype simulations used a Balding--Nichols population model, fixed seeds and random missing calls. The tasks supply compressed variant call format (VCF) files and tabular metadata. Python with NumPy, SciPy and pandas, R and bcftools were available. PLINK was absent. We checked reference solutions and tested whether plausible incorrect solutions would be rejected.
+
+\subsection{Reference-panel projection (\texttt{statgen-qc-pca-c})}
+
+Reference variants carry rs identifiers and study variants use chromosome and position. Match on locus and allele pair, recode the study dosage if the alleles are reversed, and remove variants with reference minor allele frequency below 0.05. Using the reference alternate allele frequency $p$, standardise the dosage $g$ in both panels as $(g-2p)/\sqrt{2p(1-p)}$, with missing entries set to zero after standardisation. Obtain two right singular vectors from the reference matrix. Project study samples onto these axes and classify by Euclidean distance to the nearest labelled reference centroid.
+
+The verifier matches sample identifiers and requires an absolute Pearson correlation of at least 0.999 for each component and at least 98\% label agreement. Components can change sign. Matching solely on position without reversing study dosages fails this test. The population labels are simulated classes.
+
+\subsection{Covariate-adjusted association (\texttt{statgen-gwas-c})}
+
+Intersect VCF sample identifiers with phenotype and covariate files, excluding missing traits (including $-9$) and incomplete covariates. Apply the inverse standard normal distribution function to $(r-3/8)/(n+1/4)$, where $r$ is the average rank for ties among the $n$ eligible samples. Fit ordinary least squares at each variant with an intercept, alternate allele dosage, age, sex, two batch indicators and four principal components. Omit missing genotypes separately at each locus. Use a two-sided $t$ test and reverse the effect sign when the alternate allele is the major allele in that sample.
+
+Return the association table and a separate lead-variant record. The grader checks the lead and selected table rows, including planted signals and a random subset. It checks allele identity, analysed sample size, effect, standard error, significance and, in the table, effect allele frequency. The relative tolerance for effects and standard errors is $10^{-4}$ with an absolute floor of $10^{-7}$. On the $-\log_{10}p$ scale the tolerance is the larger of 0.01 and 0.001 times the reference value on that scale. Skipping the transformation or reporting all effects for the alternate allele fails. Unchecked rows could still contain errors.
+
+\subsection{Polygenic scoring (\texttt{statgen-prs-b})}
+
+Match weights indexed by genomic position to target genotypes indexed by rs identifier. Exclude strand-ambiguous A/T and C/G pairs. Allow direct, swapped and strand-complemented matches and drop incompatible alleles. Sum the effect allele counts multiplied by their weights. Replace a missing count by the mean count for that variant in the target sample.
+
+Return the exact set of weight identifiers used, the score for each target individual, sample and variant counts, and the ordinary $R^2$ of two nested regressions. The baseline uses age, sex and four principal components. The second model adds the score. The grader checks both $R^2$ values and their difference, with relative tolerances of $10^{-5}$ and $10^{-4}$ respectively and an absolute floor of $10^{-6}$. Retaining palindromic sites or ignoring strand complements changes the variant set and fails verification.
+
+\section{Execution and exclusions}
+
+\subsection{Task environment and agent}
+
+The hosted runs used Kubernetes task containers on CERIT-SC. The image was \texttt{bioterm-base:v1} except for four tasks using \texttt{bioterm-rnaseq:v1}. The accelerators in Table S2 served the model, separately from the task environment. The initial 52 tasks of the four-repeat e-INFRA CZ and OpenRouter series used \texttt{TimedTerminus2}, a timing wrapper around Terminus-2. Their statistical-genetics jobs and the other series used standard Terminus-2. We compare elapsed agent execution time from start and finish timestamps, excluding environment setup and verification. For the analysis of agent time we reconstructed the division into model and command time in the same way for every attempt, including those run with the wrapper. Waiting for the model is the sum of the request durations recorded by the agent. Command time is the interval from one step's time stamp to the next minus the next request, and for the last step the interval to the end of execution. Rounding and overlap in the reconstructed intervals meant that summed components exceeded total elapsed time by 0.17\% across the panel. On 345 wrapper attempts, the reconstruction reproduced the recorded model and total times exactly and gave 11\% more command time, because it also counts the agent's own processing between steps.
+
+In the initial four-repeat e-INFRA CZ and OpenRouter series, no custom output cap was set. Other runs requested at most 32,768 output tokens per call, except for Qwen3-32B on DeepInfra (16,384 with a 40,960-token context) and Qwen2.5-72B (8,192 with a 32k context). A requested maximum does not guarantee that the service could generate that many tokens. Dedicated Hugging Face endpoints used one accelerator and vLLM 0.29.0, a maximum model length of 131,072 tokens, prefix caching and a GPU memory utilisation setting of 0.90. Flint v1.1 instead used the vendor's SGLang 0.5.16 serving kit on an H200. For Nemotron 3.5 Lightning, the base run used DeepInfra and replacement trials and the later sweeps used CoreWeave.
+
+\subsection{Budget and route decisions}
+
+For token-priced sweeps subject to the budget guard, the 55-task allocation was US\$5.29, with a minimum allowance of US\$0.50 for a refill. Dedicated endpoints used a runtime cap based on the hourly accelerator charge. The allowance covered a sweep of tasks. Extra sweeps and refill jobs could raise the total. The Mistral Small 3.1 jobs cost approximately US\$45 combined. Flint's dedicated jobs were allocated US\$10 per full sweep.
+
+The guard stopped Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B on elapsed time. The three Ministral sizes and Llama 4 Scout incurred high token use. Of these, Ministral 3B and Llama 4 Scout accumulated approximately 73 million and 58 million input tokens respectively. All seven partial runs are excluded. We excluded Nemotron 3 Nano 4B because 43 of 55 trials had parsing errors. The server lacked a reasoning parser, so reasoning text entered the command stream. Rate limits affected 109 of 208 records on the free Flint route and 24 of 52 on the initial Qwen3-32B route. We used the dedicated Flint deployment and the Hugging Face router for Qwen3-32B, excluding the earlier records in full.
+
+\subsection{Coverage and incomplete experiments}
+
+The 45 hosted configurations covered all 2,475 possible configuration--task pairs. We counted 8,833 attempts. The verifier graded 8,798, including 764 timeouts of which 38 passed. One further timeout produced no reward and 34 attempts exceeded the context limit. We excluded 351 records classified as infrastructure failures.
+
+The comparison of models with up to 40 billion parameters included 13 configurations dated 2025 and 19 dated 2026. We excluded the unconfirmed e-INFRA Gemma variant from this comparison. The two deployments of Qwen3.8-27B contributed separate observations. DaisyRose-27B is a fine-tuned version of Qwen3.8-27B.
+
+The initial four-repeat series comprised ten e-INFRA CZ and four OpenRouter configurations. Other models received up to three further sweeps, prioritised by earlier performance (Table S1). Replacement jobs could revisit the three statistical-genetics tasks, so an individual task can have more observations than the intended number of sweeps.
+
+An unavailable endpoint invalidated the first run of the three new tasks for Mistral Medium 3.5, and we repeated them after the service returned. Provider errors for DeepSeek-V3 reported a combined token limit, and we counted them as context-window failures.
+
+We ran the task containers locally in Docker on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Ollama served the models locally, one trial at a time. We used the Unsloth \texttt{UD-Q4\_K\_M} GGUF file of Inkling 2 Mini with a 32,768-token context and default sampling settings. The registry gives 26.4B total parameters, subject to reconciliation with the local configuration. Figure S3 and Tables S1 and S4 use the original task deadlines. The longer runs revisited selected failures and did not contribute to these estimates. The local Qwen3.8-27B pilot was discontinued and excluded.
+
+\clearpage
+\subsection{Reproducing the results}
+
+\textbf{Check one task.} From the repository root, open \texttt{tasks/gtf-to-bed/instruction.md}. With Docker running, build the base image if needed and run the reference solution through the verifier. This step requires no model or API key.
+
+\begin{verbatim}
+bash scripts/build_images.sh --load --only base
+bash scripts/run_oracle_all.sh --only gtf-to-bed
+\end{verbatim}
+A successful run reports one task checked and zero failures. Compare the coordinate conversion in \texttt{solution/solve.sh} with the tests in \texttt{tests/check.py}. This checks the installation and the task, independently of any model.
+
+\textbf{Reproduce the paper.} The analysis snapshot is in the \texttt{analysis} directory of repository revision \texttt{[to be added at deposition]}. With Python and uv, run the following from the repository root with the manuscript folder in place.
+
+{\small\begin{verbatim}
+packages=numpy,scipy,pandas,matplotlib,statsmodels,tabulate
+uv run --no-project --with "$packages" python scripts/analysis/analyze.py
+paper=final_paper/v1.1-timing
+uv run --no-project --with "$packages" python "$paper/prepare.py"
+uv run --no-project --with "$packages" python "$paper/timing_figures.py"
+\end{verbatim}}
+Expect 45 hosted configurations and 8,833 counted trials. The last two scripts prepare the manuscript displays from the analysis tables, including \texttt{timing\_trials.csv}. To check the laptop result independently, run this Python code from the repository root. It includes valid files written before a timeout and excludes extended reruns. Expect 42 passes in 55 attempts.
+
+{\small\begin{verbatim}
+import csv
+with open("analysis/trials.csv", newline="") as source:
+    trials = [r for r in csv.DictReader(source)
+              if r["model_id"] == "inkling-2-mini-laptop"
+              and r["counted"] == "1"]
+print(sum(int(r["passed"]) for r in trials), len(trials))
+\end{verbatim}}
+
+\textbf{Try a model.} With Harbor 0.25.0 installed and a model endpoint configured, set the shell variable MODEL to the provider-qualified identifier. Run the same task with the agent replacing the reference solution.
+
+{\small\begin{verbatim}
+harbor run --path tasks/gtf-to-bed --agent terminus-2 -m "$MODEL"
+\end{verbatim}}
+Inspect the trial's verifier reward and the agent's command history. A reward of zero means the output failed a check. A missing reward requires inspection of the exception before classifying the run. The performance of a new deployment can differ from Table S1 even when its model name matches.
+
+\textbf{Run the full panel.} Table S4 lists the 55 task identifiers. The development manifest lists only 50. At this revision, the assembly and genome-profiling tasks are on a separate development branch. A full rerun also requires the container images, model access and the exact job settings. The complete release archive and access to raw jobs remain pending.
+
+\clearpage
+\section{Model register}
+\noindent\textbf{Table S1. Model characteristics and observed outcomes.}
+H denotes included hosted configurations, L local experiments, B budget stops, R replaced routes and S a serving problem. Only H rows enter the panel statistics. Partial results in the other groups are provided to document selection. IDs link the two tables.
+
+\begingroup\singlespacing\fontsize{9}{11}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{\extracolsep{\fill}}lllrcrrrr@{}}
+\toprule
+ID & Model & Month & Source & Total/active (B) & Tasks & $k$ & Passes/$n$ & \%\\\midrule
+\endfirsthead
+\multicolumn{9}{l}{\textbf{Table S1.} Model characteristics and observed outcomes (continued)}\\[5pt]
+\toprule ID & Model & Month & Source & Total/active (B) & Tasks & $k$ & Passes/$n$ & \%\\\midrule
+\endhead
+\bottomrule\endfoot
+\input{panel}
+\end{longtable}\endgroup
+\noindent Month is a release proxy. L in the source column means first OpenRouter listing, H means Hugging Face repository creation, A denotes the assumed Gemma 4 31B identity and date, and P uses the listing for Qwen3.8-Flash as a proxy for Flash-Next. Dashes denote missing or inapplicable values. Counts in billions are registry estimates. The range $k$ covers counted attempts across observed tasks, $n$ is their sum, and percentages weight each attempt equally.
+
+\medskip
+\noindent\textbf{Table S2. Deployment record by configuration.}
+Identifiers are request or checkpoint names, omitting client routing prefixes. HF denotes Hugging Face. Output and context limits are in tokens. Unknown GPU means the service did not identify its accelerator in the available records. Precision, engine, sampling settings and checkpoint revisions are unverified unless specified.
+
+\begingroup\singlespacing\fontsize{9}{11}\selectfont
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}lL{174pt}L{121pt}L{154pt}@{}}
+\toprule ID & Identifier & Route and hardware & Settings\\\midrule
+\endfirsthead
+\multicolumn{4}{l}{\textbf{Table S2.} Deployment record by configuration (continued)}\\[5pt]
+\toprule ID & Identifier & Route and hardware & Settings\\\midrule
+\endhead
+\bottomrule\endfoot
+\input{runs}
+\end{longtable}\endgroup
+
+\clearpage
+\section{Statistical details}
+\subsection{Sensitivity to sampling and model identity}
+
+\noindent\textbf{Table S3. Associations with empirical log odds of passing.}
+Each row fits both predictors simultaneously. Entries are slopes with HC3 standard errors in parentheses. The date unit is one year and the size unit is one doubling of total parameters. $N$ counts configurations.
+
+\begingroup\singlespacing\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Specification & $N$ & Date & Size & $R^2$\\\midrule
+\endhead
+\bottomrule\endfoot
+\input{sensitivity}
+\end{longtable}\endgroup
+
+The primary fit uses days since 1 July 2024 divided by 365.25 and the base-two logarithm of total parameters. Seven hosted rows lack size estimates, one of which also lacks a release date. The primary fit includes the provisional size and date for the e-INFRA Gemma alias. In the equal-task analysis, we substituted the sum of task-specific pass proportions for the number of successes and the number of observed tasks for the number of attempts before applying the same half-count correction. The reduced panel removes the e-INFRA deployments of Gemma 4 and Qwen3.8-27B. The size-restricted analysis omits the unidentified Gemma variant. Substituting active for total parameters in the primary fit gave slopes of 3.27 per year and 0.30 per doubling ($R^2=0.82$).
+
+\subsection{Trial-level and task-level models}
+
+For the 7,293 attempts from 38 configurations with both predictors, let $Z_{ijr}$ indicate a pass on attempt $r$ of task $j$ by configuration $i$. With $x_i=\log_2 P_i$, we used
+\begin{equation}
+\begin{aligned}
+ Z_{ijr}\mid u_i,v_j &\sim \mathrm{Bernoulli}(\pi_{ij}),\\
+ \operatorname{logit}(\pi_{ij}) &= \alpha+\gamma_t(t_i-\bar t)+\gamma_p(x_i-\bar x)+u_i+v_j,\\
+ u_i &\sim N(0,\sigma_u^2),\qquad v_j\sim N(0,\sigma_v^2).
+\end{aligned}
+\end{equation}
+The bars denote trial-weighted means. The independent random intercepts account for differences among configurations and among tasks. Variational Bayes estimation in \texttt{statsmodels} gave posterior means of 4.51 per year and 0.81 per doubling (approximate posterior standard deviations 0.08 and 0.03). These conditional slopes differ in interpretation from the regression of configuration-level log odds. The approximation can understate uncertainty.
+
+\clearpage
+\subsection{Estimating task parameters and scoring configurations}
+
+The IRT fit uses all 45 hosted configurations, including those with unavailable sizes. For observed tasks $J_i=\{j:n_{ij}>0\}$, let $y_{ij}$ denote the observed number of passes. With $p_j$ defined in the main text, the conditional likelihood of the response pattern is
+\begin{equation}
+ L_i(t)=\prod_{j\in J_i}\binom{n_{ij}}{y_{ij}}
+ p_j(t)^{y_{ij}}\{1-p_j(t)\}^{n_{ij}-y_{ij}} .
+\end{equation}
+Here $t$ is a possible ability value. Write $\phi$ for the standard normal density and $\lambda_j=\log a_j$. We used L-BFGS-B to maximise
+\begin{equation}
+ \sum_i\log\!\int_{-\infty}^{\infty} L_i(t)\phi(t)\,dt
+ -\frac{1}{2}\sum_j\left[\left(\frac{\lambda_j}{0.5}\right)^2+
+                          \left(\frac{b_j}{2.5}\right)^2\right].
+\end{equation}
+The penalties shrink extreme slopes towards one and difficulties towards zero. With the fitted task parameters held fixed, the posterior density and expected a posteriori estimate are
+\begin{equation}
+ f_i(t\mid\mathbf y_i)=\frac{L_i(t)\phi(t)}
+ {\int L_i(z)\phi(z)\,dz},\qquad
+ \widehat{\theta}_i=\int t f_i(t\mid\mathbf y_i)\,dt .
+\end{equation}
+Figure 2 reports the 2.5th and 97.5th percentiles of this density. These intervals omit uncertainty in the task parameters. We evaluated integrals on a grid from $-9$ to $9$ in steps of 0.025. Halving the step changed every posterior mean by less than 0.001 and each interval endpoint by less than 0.003. A single dimension can conceal specialisation in particular task families.
+
+\begin{center}
+\includegraphics[width=.80\linewidth]{figureS1.pdf}
+\end{center}
+\noindent\textbf{Figure S1. Difficulty and discrimination of the 55 tasks.} Higher points indicate steeper probability curves around the threshold. The diamonds mark GWAS, polygenic scoring and reference projection, with fitted discriminations of 2.20, 1.52 and 1.86, respectively. TPM, transcripts per million.
+\subsection{Agent time}
+
+{\centering
+\includegraphics[width=.82\linewidth]{figureS2.pdf}
+\par}
+\begingroup\singlespacing\small\noindent\textbf{Figure S2. Speed of the 16 configurations that passed at least 85\% of attempts.} Task-adjusted times per pass are relative to the geometric mean for the 42 configurations in Figure 4 (1$\times$). Diamonds show total time with approximate 95\% confidence intervals computed for each log-time coefficient minus the mean coefficient, then exponentiated. Circles and squares show waiting for the language model and command time. Labels give the service and pass rate (Figure 4).\par\endgroup
+
+\subsection{Local and hosted runs of the same model}
+
+{\centering
+\includegraphics[width=.98\linewidth]{figureS3.pdf}
+\par}
+\begingroup\singlespacing\small\noindent\textbf{Figure S3. Inkling 2 Mini on the same tasks locally and remotely.} Each symbol is one local trial under the standard deadline. Rows group tasks by passes in four hosted attempts. Fractions give local passes over tasks in each row.\par\endgroup
+
+\clearpage
+\section{Task outcomes}
+\noindent\textbf{Table S4. Individual tasks ordered by decreasing difficulty.}
+Panel passes pool all counted hosted attempts. The next columns give difficulty ($b$), discrimination ($a$), and paired Inkling 2 Mini outcomes. The final column indicates whether the local agent reached the standard deadline, independently of the verifier result.
+
+\begingroup\singlespacing\fontsize{9}{10}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{\extracolsep{\fill}}lrrrrlc@{}}
+\toprule Task identifier & Panel passes & $b$ & $a$ & Hosted Inkling & Local Inkling & Time limit\\\midrule
+\endhead
+\bottomrule\endfoot
+\input{tasks}
+\end{longtable}\endgroup
+\end{document}

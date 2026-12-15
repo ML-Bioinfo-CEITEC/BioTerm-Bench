@@ -1,0 +1,115 @@
+\section{Materials and methods}
+
+\subsection{What constitutes a completed task?}
+
+BioTerm-Bench comprises 55 separately graded tasks. Harbor 0.25.0 is the software that starts a fresh Linux environment for each trial, supplies the instructions and input files, and calls the verifier at the end. Terminus-2 connects the language model to that environment. It sends commands to the shell and returns their output to the model, which can inspect data, write scripts and correct errors within the time limit. The verifier then compares the files left by the agent with task-specific expectations. This design adapts the interactive approach of Terminal-Bench \citep{terminal} to bioinformatics.
+
+For the exon example, the input is a chromosome 22 annotation in Gene Transfer Format (GTF). The output must contain one BED record for every exon, retaining duplicate records, gene identifiers and strand. GTF counts the first base as one and includes both ends. BED counts from zero and excludes the right endpoint. A correct conversion therefore subtracts one from each start and leaves the end unchanged. The verifier checks the sorted records against the reference. The supplement gives a command to run this example without a model.
+
+\subsection{What the tasks measure}
+
+During initial development, we selected 50 tasks from a larger pool using pilot estimates of difficulty and information. We limited overlap between closely related tasks and ensured coverage of six domains. These were alignment and read processing (8), annotation and genomic intervals (8), quality control (6), RNA sequencing and gene expression (8), sequence search and comparative genomics (10), and variant and population genetics~(10).
+
+The grading criteria reflect the details that matter for each analysis. For example, omitting positions with no reads inflates mean coverage. Normalising expression counts to transcripts per million (TPM) requires scaling by gene length and then by the sample total of the length-adjusted counts. The differential expression task requires a batch-adjusted comparison of treated and control samples and a ranked table of protein-coding genes. A task on Mendelian inheritance asks the agent to count autosomal sites where a child could not have inherited one allele from each parent. The grader checks both the number of violations and the number of eligible sites after excluding missing genotypes.
+
+We later developed five more challenging tasks, bringing the total to 55. Two focus on genome analysis. One asks the agent to estimate genome size, heterozygosity and coverage from $k$-mer spectra. The other asks it to identify structural differences between a draft assembly and a reference genome. The remaining three cover statistical genetics, specifically reference-panel projection, genome-wide association analysis (GWAS) and polygenic scoring.
+
+\subsection{Examples of task design and grading in statistical genetics}
+
+We use the three statistical genetics tasks to illustrate how we designed tests for errors that can go unnoticed in complex trait studies \citep{marees,choi}. For example, switching which allele is counted at a biallelic site in a GWAS changes the sign of the estimated effect but leaves the two-sided $p$-value unchanged. A grader that checked only the significance of the association would miss the error.
+
+We generated synthetic genotypes and phenotypes with fixed random seeds. We screened ten candidate tasks with three models and selected one per analysis, favouring tasks that distinguished levels of performance. Each task specifies the intended analysis so that the test concerns its implementation. We checked each grader against a reference solution and deliberately flawed alternatives (Supplementary Methods).
+
+\paragraph*{Reference projection.} The study and reference files use different variant identifiers and sometimes reverse the reference and alternate alleles. The agent must align the dosages, estimate principal components from the reference panel alone, project the study samples using the reference allele frequencies and assign each sample to the nearest population centroid. The grader checks absolute correlations with reference coordinates and agreement of assignments. Correlation accommodates arbitrary component signs but also tolerates changes of scale. Projection shrinkage in real genotype panels \citep{prive} illustrates why a high correlation alone would be insufficient.
+
+\paragraph*{Association analysis.} The genotype, phenotype and covariate files contain different subsets of samples in different orders. The agent must recognise missing traits, apply a rank-based inverse normal transformation and fit a regression for each variant, adjusting for age, sex, batch and population structure. It must report effects for the minor allele. When the alternate allele is more frequent, the sign of its estimated effect must be reversed. The grader checks the lead variant and selected rows of the association table.
+
+\paragraph*{Polygenic scoring.} The agent must match effect estimates to target genotypes by genomic position, resolve strand and allele differences and discard ambiguous variants. It must return the variants used, a score for every individual and the gain in explained variance when the score is added to a model containing age, sex and principal components. The grader checks the full variant set and individual scores as well as the change in ordinary $R^2$. This last quantity measures improvement over the supplied covariates in the target sample.
+
+\subsection{Model selection and execution}
+
+We conducted the experiments in November and December 2026 using the CERIT-SC Kubernetes cluster at Masaryk University in Brno, Czechia. For each hosted trial, the agent ran the bioinformatics commands in a fresh container on the cluster. To obtain the model's next command, the agent sent the task instructions and terminal output to an OpenAI-compatible API endpoint. This common interface let us use the same agent regardless of where the model ran.
+
+We accessed the models in three ways. Each combination of a model and a service counted as one configuration. For example, we evaluated Qwen3.8-27B through both e-INFRA CZ and OpenRouter, so it contributed two of the 45 hosted configurations.
+
+\noindent\textbf{National LLM service.} For 10 configurations, we used the national LLM service that CERIT-SC operates for the Czech academic community as part of e-INFRA CZ \citep{einfra2026}.
+
+\noindent\textbf{Existing commercial services.} For 27 configurations, we connected to providers that already hosted the models. We routed requests through Hugging Face Inference Providers for 19 configurations and through OpenRouter for eight.
+
+\noindent\textbf{Our own deployments.} For the remaining eight configurations, we used Hugging Face Inference Endpoints to start a model server on a dedicated GPU selected for each model. This allowed us to include older models for which we could no longer find a provider.
+
+We included older large models alongside recent small models to help distinguish the effects of model size and release date. We approximated release dates using the first OpenRouter listing or the creation date of the model's Hugging Face repository. We measured size by the total number of parameters, including those inactive for a given token in mixture-of-experts models. We grouped models with up to 40 billion parameters (40B) together for descriptive comparisons. Whether a model fits on a particular machine also depends on numerical precision, context length and software.
+
+Time limits were 10, 15 or 20 minutes per task. We scheduled four attempts per task for the initial 14 configurations and added repeats in stages for the others. Supplementary Tables~S1 and S2 give the number of attempts and the computing resources used for each model.
+
+To test whether a bioinformatics agent could complete routine analyses on a laptop, we ran a four-bit version of Inkling 2 Mini on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Both the language model and the bioinformatics tools ran locally. To allow for slower inference, we extended the time limit to 60 minutes when rerunning tasks that Inkling 2 Mini had failed under the standard time limits.
+
+\subsection{Scoring and exclusions}
+
+The primary outcome for each configuration was the fraction of counted attempts that passed. Each attempt contributed once, including repeats. To assess repeatability separately, we restricted an exploratory analysis to configurations with exactly four counted attempts on every task. For each configuration and task we counted successes across the four attempts. Each verifier returned a binary reward. A timeout stopped further work, but the verifier could still accept files written before the deadline. We counted timeouts without a reward and recognised context-window overflows as failures. We excluded infrastructure errors and reran affected tasks where possible.
+
+We capped costs for selected sweeps using token charges or elapsed accelerator time. The guard stopped Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B on runtime and Ministral 3B, 8B and 14B and Llama 4 Scout on excessive token use. We excluded models stopped on their first sweep but retained completed trials from interrupted later sweeps. We excluded Nemotron 3 Nano 4B because of a serving error. Rate limits led us to replace and exclude the original OpenRouter runs of Qwen3-32B and free-tier Flint v1.1. The supplement details the allowances, exceptions and route changes.
+
+\subsection{Statistical analysis}
+
+\paragraph*{Release date and size.} Let $s_i$ of $n_i$ counted attempts pass for configuration $i$. We gave each configuration equal weight in an ordinary least squares regression of its empirical log odds,
+\begin{equation}
+\log\!\left(\frac{s_i+1/2}{n_i-s_i+1/2}\right)
+ = \beta_0+\beta_t t_i+\beta_p\log_2 P_i+\varepsilon_i .
+\label{eq:date}
+\end{equation}
+Here $t_i$ is time in years since 1 July 2024 and $P_i$ is total parameters in billions. The half-count correction keeps the outcome finite even for zero passes. The slopes measure change per year and per parameter doubling, respectively, holding the other predictor fixed. We compared the joint fit with each single-predictor fit on the same configurations and used heteroscedasticity-consistent (HC3) standard errors. Supplementary Methods describe the trial-level mixed model and sensitivity analyses.
+
+\paragraph*{Item response theory (IRT).} A pass rate gives equal credit for each success. To ask how success depends on the task, we treated configurations as test takers and tasks as items \citep{bock,polo}. Let $Y_{ij}$ count passes in $n_{ij}$ attempts by configuration $i$ on task $j$. Our two-parameter logistic model was
+\begin{equation}
+ Y_{ij}\mid\theta_i \sim \mathrm{Binomial}\{n_{ij},p_j(\theta_i)\},
+ \qquad p_j(\theta)=\frac{1}{1+\exp[-a_j(\theta-b_j)]},\quad a_j>0 .
+\label{eq:irt}
+\end{equation}
+Each configuration has one latent ability $\theta_i$ summarising its performance across the panel. We fixed the scale by assuming $\theta_i\sim N(0,1)$. Each task has two parameters. Its difficulty $b_j$ is the ability at which the probability of passing is one half. Its discrimination $a_j$ gives the increase in log odds per unit of ability. At the midpoint the slope of the probability curve is $a_j/4$. Thus two equally difficult tasks can differ in how sharply they separate configurations near their common threshold.
+
+We estimated task parameters by penalised marginal maximum likelihood, integrating over ability. We then used each configuration's observed responses to estimate its posterior mean ability and central 95\% interval, holding task parameters fixed. The model assumes independent attempts conditional on ability and task parameters.
+
+\paragraph*{Agent time.} We divided the elapsed agent time of each attempt into waiting for the language model (the summed duration of its API requests), command time (from each reply to the next request, including waits requested by the agent) and a remainder, reconstructed in the same way for every attempt (Supplementary Material). All commands ran on one cluster, whereas waiting time also reflects the service behind each model. To compare speed regardless of which tasks were passed, we regressed the log time of passed attempts on configuration and task.
+
+\section{Results}
+
+\subsection{Smaller models made rapid progress from 2025 to 2026}
+
+Among models with up to 40 billion parameters, the median pass rate rose from 14.5\% for 2025 releases to 81.9\% for 2026 releases (Figure~\ref{fig:date}). Even the best-performing model in this size range in 2025 would have ranked below the median in 2026.
+
+The change was apparent within months. Devstral Small 2, released in December 2025, passed more than three times as often as its July predecessor despite being almost the same size. In 2026, Qwen3.8-27B passed 95.9\% of attempts on e-INFRA CZ and 92.7\% on OpenRouter (Supplementary Table~S1).
+
+\subsection{Release date explained more variation than parameter count}
+
+For the 38 configurations with both predictors recorded, release date and log size were weakly correlated (Spearman $\rho=-0.07$). Date alone explained 78\% of the between-configuration variation in empirical log odds. Size alone explained less than 1\%. Together they explained 86\%. At fixed size, a year later on the release calendar corresponded to an increase of 3.31 log-odds units (HC3 standard error 0.23). At fixed date, doubling size corresponded to an increase of 0.60 (0.21).
+
+Weighting tasks equally within each configuration gave estimates of 3.10 per year and 0.54 per doubling. Removing the unconfirmed Gemma deployment and one of the two Qwen3.8-27B deployments gave 3.25 and 0.60, respectively. The association with date also persisted within the group at or below 40B (3.30 per year). The trial-level analysis gave the same direction for both predictors. The apparently weak association with size alone reflects the composition of this panel. It includes large early models with low scores alongside smaller recent models with high scores. Comparing configurations of similar date revealed a positive association with size.
+
+\subsection{The most difficult tasks required inference from reads or assemblies}
+
+Only 4/157 attempts recovered the requested genome properties from $k$-mer spectra, and 23/159 identified the structural differences between an assembly and a reference. These tasks had the highest fitted difficulties ($b=3.76$ and $2.41$, Supplementary Figure~S1). Time limits were frequently reached on both tasks, in 77 and 69 attempts, respectively.
+
+The three statistical-genetics tasks ranked third, sixth and eighth by fitted difficulty. The adjusted GWAS passed in 60/172 attempts ($b=1.26$), polygenic scoring in 76/178 ($b=0.78$) and reference projection in 79/175 ($b=0.68$). Across these tasks, configurations dated before 2026 passed 8/189 attempts compared with 197/324 for those dated 2026. These pooled counts give more weight to configurations with more attempts. Even a high overall score could mask difficulty on these tasks. Granite 4.2 8B passed 158 of 208 attempts on the other tasks but none of its nine counted statistical-genetics attempts.
+
+In an exploratory analysis, we examined where the eight hosted configurations with overall pass rates above 95\% still failed. Across 1,760 counted attempts, they failed 62 times. Genome profiling accounted for 28 failures in 32 attempts and structural variant detection for 10 in 32. Together, these two tasks accounted for 38 of 62 failures (61\%). By contrast, the same configurations passed 30 of 32 GWAS attempts. Each of these eight configurations contributed four attempts per task.
+
+Figure~\ref{fig:ability} places the models on the same scale as the tasks. For example, the fitted GWAS curve ($a=2.20$, $b=1.26$) gives pass probabilities of 6\% at ability zero, 50\% at the task threshold and 84\% at ability two. Hosted Inkling 2 Mini had an estimated ability of 1.55 (95\% interval 1.24--1.88). Its estimated ability exceeded the GWAS threshold, yet it passed only two of four GWAS attempts. Figure~\ref{fig:matrix} shows where individual outcomes depart from the broad gradient in performance. The order of rows and columns was estimated from these same data.
+
+\subsection{Which tasks could the same agent repeat reliably?}
+
+Sixteen hosted configurations had four counted attempts on every task. Across the resulting 880 configuration--task pairs, 831 passed at least once, 682 passed all four times and 149 had a mixture of successes and failures. The pass rate across individual attempts was 87.3\% (3,072/3,520). This subset favours well-covered deployments and excludes most older models.
+
+All 16 configurations passed every attempt on four tasks, including TPM normalisation. For GWAS, 14 configurations passed at least once, but only seven passed all four times. For genome profiling, 14 of the 16 never passed.
+
+\subsection{Most of the agent's time was spent waiting for the language model}
+
+A passed attempt took a median of 1.3 minutes (interquartile range 0.7--2.6) and six requests to the language model. Across the 8,833 counted attempts, the agent spent 74\% of its time waiting for the model's replies and 24\% running commands. Within passed attempts, the shares were 85\% and 13\%. Across all attempts, the share spent waiting for the model ranged from 31.1\% to 96.5\% by configuration. Figure~\ref{fig:time} shows the breakdown for passed attempts.
+
+Waiting time includes service delays as well as model inference. The same model can therefore take different amounts of time on different services (Supplementary Figure~S2).
+
+Among the 42 configurations with at least five passes, higher pass rates were weakly associated with shorter task-adjusted times per successful attempt (Spearman $\rho=-0.33$).
+
+\subsection{Routine analyses on a laptop}
+
+Running entirely on the laptop, the agent with Inkling 2 Mini completed 42 of the 55 tasks within the standard time limits (Supplementary Figure~S3 and Table~S4). It correctly identified Mendelian violations in a trio, summarised alignment coverage and computed a batch-adjusted differential expression contrast. All three statistical genetics tasks initially timed out without passing. After one retry of up to 60 minutes on each failed task, the agent had completed 48 of 55 tasks, including reference projection.

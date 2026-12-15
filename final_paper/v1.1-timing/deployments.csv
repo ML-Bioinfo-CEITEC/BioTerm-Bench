@@ -1,0 +1,58 @@
+model_id,identifier,provider,hardware,settings,evidence
+mistral-nemo,mistralai/mistral-nemo,OpenRouter,Unknown,"32,768 output",Job configs
+gemma-3-27b,google/gemma-3-27b-it,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+mistral-small-3.1,mistralai/Mistral-Small-3.1-24B-Instruct-2503,HF endpoint,1 NVIDIA H200,"vLLM 0.29.0, Mistral format, 32,768 output","Job configs, run_hf_model.py"
+qwen3-14b,qwen/qwen3-14b,OpenRouter,Unknown,"32,768 output",Job configs
+qwen3-32b,Qwen/Qwen3-32B,"HF router, DeepInfra",Unknown,"40,960 context, 16,384 output","Job configs, models.csv"
+qwen3-30b-a3b,qwen/qwen3-30b-a3b,OpenRouter,Unknown,"32,768 output",Job configs
+mistral-small-3.2,mistralai/mistral-small-3.2-24b-instruct,OpenRouter,Unknown,"32,768 output",Job configs
+devstral-small-2507,mistralai/Devstral-Small-2507,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, Mistral format, 32,768 output","Job configs, run_hf_model.py"
+qwen3-30b-a3b-instruct-2507,Qwen/Qwen3-30B-A3B-Instruct-2507,"HF router, Nebius",Unknown,"32,768 output",Job configs
+qwen3-30b-a3b-thinking-2507,Qwen/Qwen3-30B-A3B-Thinking-2507-FP8,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, deepseek_r1 parser, 32,768 output","Job configs, run_hf_model.py"
+gpt-oss-20b,openai/gpt-oss-20b,"HF router, CoreWeave",Unknown,"32,768 output",Job configs
+gpt-oss-120b,gpt-oss-120b,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+magistral-small-2509,mistralai/Magistral-Small-2509,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, Mistral format and parser, 32,768 output","Job configs, run_hf_model.py"
+devstral-small-2-2512,mistralai/Devstral-Small-2-24B-Instruct-2512,HF endpoint,1 NVIDIA H200,"vLLM 0.29.0, FP8 checkpoint, 32,768 output","Job configs, run_hf_model.py"
+nemotron-3-nano,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,"HF router, Nebius",Unknown,"32,768 output",Job configs
+glm-4.7-flash,zai-org/GLM-4.7-Flash,"HF router, Cloudflare",Unknown,"32,768 output",Job configs
+qwen3.5-27b,Qwen/Qwen3.5-27B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+qwen3.5-35b-a3b,Qwen/Qwen3.5-35B-A3B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+qwen3.5-9b,Qwen/Qwen3.5-9B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+gemma-4-31b,google/gemma-4-31B-it,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+gemma-4-einfra,gemma4,e-INFRA CZ,Unknown,"Variant unconfirmed, No explicit output cap",Job configs
+gemma-4-26b-a4b,google/gemma-4-26B-A4B-it,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+qwen3.6-27b,Qwen/Qwen3.6-27B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+qwen3.6-35b-a3b,Qwen/Qwen3.6-35B-A3B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+gemma-4-12b,google/gemma-4-12B-it,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, 32,768 output","Job configs, run_hf_model.py"
+muse-glimmer-30b,meta/muse-glimmer-30b,OpenRouter,Unknown,No explicit output cap,Job configs
+nemotron-3.5-lightning,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,"HF router, DeepInfra then CoreWeave",Unknown,"32,768 output",Job configs
+qwen3.8-27b-or,qwen/qwen3.8-27b,OpenRouter,Unknown,No explicit output cap,Job configs
+qwen3.8-27b-einfra,qwen3.8-27b,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+glm-5.3,glm-5.3,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+glm-5.3-flash,glm-5.3-flash,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+qwen3.8-flash-next,qwen3.8-flash-next,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+granite-4.2-8b,ibm-granite/granite-4.2-8b,"HF router, CoreWeave",Unknown,"32,768 output",Job configs
+deepseek-v4.1-flash,deepseek-v4.1-flash,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+kimi-k3.1-pro,kimi-k3.1-pro,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+inkling-2-mini,thinkingmachines/inkling-2-mini,OpenRouter,Unknown,No explicit output cap,Job configs
+daisyrose-27b,RadixArk/DaisyRose-27B,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+ergo,ergo,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+flint-v1.1,RecursiveSI/flint-v1.1,HF endpoint,1 NVIDIA H200,"SGLang 0.5.16, alias flint, 32,768 output","Job configs, run_hf_model.py"
+qwen4-35b-a3b,qwen/qwen4-35b-a3b,OpenRouter,Unknown,No explicit output cap,Job configs
+mistral-medium-3.5,mistral-medium-3.5,e-INFRA CZ,Unknown,No explicit output cap,Job configs
+qwen2.5-72b,Qwen/Qwen2.5-72B-Instruct,"HF router, DeepInfra",Unknown,"32k context, 8,192 output","Job configs, models.csv"
+llama-3.3-70b,meta-llama/Llama-3.3-70B-Instruct,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+deepseek-v3,deepseek-ai/DeepSeek-V3,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+gemma-4-e4b,google/gemma-4-E4B-it,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, 32,768 output","Job configs, run_hf_model.py"
+qwen3.5-4b,Qwen/Qwen3.5-4B,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, qwen3 parser, 32,768 output","Job configs, run_hf_model.py"
+nemotron-3-nano-4b,nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, remote code enabled, 32,768 output","Job configs, run_hf_model.py"
+qwen3-4b-instruct-2507,Qwen/Qwen3-4B-Instruct-2507,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, 32,768 output","Job configs, run_hf_model.py"
+qwen3-8b,Qwen/Qwen3-8B,HF endpoint,1 NVIDIA A100,"vLLM 0.29.0, qwen3 parser, YaRN x4, 32,768 output","Job configs, run_hf_model.py"
+ministral-3b,mistralai/ministral-3b-2512,OpenRouter,Unknown,"32,768 output",Job configs
+ministral-8b,mistralai/ministral-8b-2512,OpenRouter,Unknown,"32,768 output",Job configs
+ministral-14b,mistralai/ministral-14b-2512,OpenRouter,Unknown,"32,768 output",Job configs
+llama-4-scout,meta-llama/Llama-4-Scout-17B-16E-Instruct,"HF router, DeepInfra",Unknown,"32,768 output",Job configs
+flint-v1.1-free,recursive/flint-v1.1:free,OpenRouter,Unknown,No explicit output cap,Job configs
+qwen3-32b-or,qwen/qwen3-32b,OpenRouter,Unknown,"32,768 output",Job configs
+inkling-2-mini-laptop,bt-inkling-2-mini,Local Ollama,"Apple M4, 32 GB","Unsloth UD-Q4_K_M GGUF, 32,768 context, 32,768 output","Job configs, Modelfile.inkling-2-mini, models.csv"
+inkling-2-mini-laptop-t60,bt-inkling-2-mini,Local Ollama,"Apple M4, 32 GB","Unsloth UD-Q4_K_M GGUF, 32,768 context, 60 min, 32,768 output","Job configs, Modelfile.inkling-2-mini, models.csv, inkling_t60.sh"
