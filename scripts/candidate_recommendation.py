@@ -39,7 +39,10 @@ def model_of(job: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs-dir", type=Path, default=Path("jobs"))
+    ap.add_argument("--strong", default=LADDER[-1],
+                    help="job slug of the strong rung (default: %(default)s)")
     args = ap.parse_args()
+    ladder = LADDER[:-1] + [args.strong]
 
     per: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     for r in sorted(args.jobs_dir.glob("hardsearch*-k*/*/result.json")):
@@ -54,12 +57,12 @@ def main() -> int:
     print("-" * 78)
     for task in sorted(per):
         cells = []
-        for m in LADDER:
+        for m in ladder:
             v = per[task].get(m, [])
             cells.append(f"{sum(1 for x in v if x >= 1.0)}/{len(v)}" if v else "-")
         got = [x for v in per[task].values() for x in v]
         n_ok = sum(1 for x in got if x >= 1.0)
-        strong = per[task].get("deepseek-v4-flash-thinking", [])
+        strong = per[task].get(args.strong, [])
         strong_ok = all(x >= 1.0 for x in strong) if strong else None
 
         if n_ok == len(got):
@@ -79,7 +82,7 @@ def main() -> int:
     print(f"cut    {len(cut):>3}")
     print(f"review {len(review):>3}")
     print("\nColumns are the screening ladder: gpt-oss-120b (weakest, 0.423 on the")
-    print("existing extension), qwen3.8-27b, deepseek-v4-flash-thinking (1.000).")
+    print(f"existing extension), qwen3.8-27b, {args.strong}.")
     print("A dash means that model has not screened the task.")
     return 0
 

@@ -8,24 +8,32 @@
 #
 #   bash scripts/run_hardsearch_screen.sh openrouter
 #   bash scripts/run_hardsearch_screen.sh einfra
+#   bash scripts/run_hardsearch_screen.sh einfra-mid   # mid rung on e-INFRA, no OpenRouter key
+#
+# To screen a different candidate list, override the list and the job-name
+# prefix (a new prefix keeps the run from resuming earlier screens' jobs):
+#
+#   TASK_LIST=configs/v11_candidates.txt JOB_PREFIX=hardsearch-v11 \
+#     bash scripts/run_hardsearch_screen.sh einfra
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-LANE="${1:?usage: run_hardsearch_screen.sh <openrouter|einfra>}"
+LANE="${1:?usage: run_hardsearch_screen.sh <openrouter|einfra|einfra-mid|einfra-strong>}"
 JOBS_DIR="jobs"
 ATTEMPTS=3
 CONCURRENCY=2
-TASK_LIST="configs/v10_candidates.txt"
-MONITOR="$JOBS_DIR/hardsearch-monitor.jsonl"
+TASK_LIST="${TASK_LIST:-configs/v10_candidates.txt}"
+JOB_PREFIX="${JOB_PREFIX:-hardsearch}"
+MONITOR="$JOBS_DIR/${JOB_PREFIX}-monitor.jsonl"
 EINFRA_BASE="https://llm.ai.e-infra.cz/v1"
 
 mkdir -p "$JOBS_DIR"
 
 TASK_ARGS=()
 while IFS= read -r t; do
-  [ -n "$t" ] || continue
+  case "$t" in ''|'#'*) continue ;; esac
   TASK_ARGS+=(--include-task-name "$t")
 done < "$TASK_LIST"
 N_TASKS=$(( ${#TASK_ARGS[@]} / 2 ))
@@ -60,7 +68,7 @@ PY
 
 run_model() {
   local slug="$1" model="$2" provider="$3"
-  local job_name="hardsearch-k${ATTEMPTS}-${slug}"
+  local job_name="${JOB_PREFIX}-k${ATTEMPTS}-${slug}"
   local job="$JOBS_DIR/$job_name"
 
   if job_complete "$job"; then
@@ -104,6 +112,7 @@ run_model() {
 
 case "$LANE" in
   openrouter)
+    if [ -z "${OPENROUTER_API_KEY:-}" ] && [ -f .env ]; then set -a; . ./.env; set +a; fi
     : "${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}"
     run_model qwen38-27b openrouter/qwen/qwen3.8-27b openrouter
     ;;
@@ -112,6 +121,22 @@ case "$LANE" in
     export OPENAI_API_KEY="${E_INFRA_API_KEY:?E_INFRA_API_KEY is required}"
     run_model deepseek-v4-flash-thinking openai/deepseek-v4-flash-thinking einfra
     run_model gpt-oss-120b openai/gpt-oss-120b einfra
+    ;;
+  einfra-mid)
+    # The mid rung without an OpenRouter key: the same weights served by
+    # e-INFRA. Provider matters (v1.0: 1.000 on e-INFRA vs 0.94 on OpenRouter),
+    # so do not compare this lane's numbers with OpenRouter screens directly.
+    set -a; . ./.env; set +a
+    export OPENAI_API_KEY="${E_INFRA_API_KEY:?E_INFRA_API_KEY is required}"
+    run_model qwen38-27b openai/qwen3.8-27b einfra
+    ;;
+  einfra-strong)
+    # A current top-end open model. deepseek-v4-flash-thinking, the August
+    # strong rung, is no longer served by e-INFRA (December 2026). Score with
+    #   python3 scripts/candidate_recommendation.py --strong kimi-k3.1-pro
+    set -a; . ./.env; set +a
+    export OPENAI_API_KEY="${E_INFRA_API_KEY:?E_INFRA_API_KEY is required}"
+    run_model kimi-k3.1-pro openai/kimi-k3.1-pro einfra
     ;;
   *) echo "unknown lane: $LANE" >&2; exit 2 ;;
 esac
