@@ -201,3 +201,24 @@ excluded for a serving configuration problem. The Qwen3.5 family in the main ana
   deposition (results_per_model, ~1.5 GB + phase 6-8 jobs) is Petr's next instruction; nothing from 14-15 Dec is committed yet
   (analysis outputs, scripts/cluster/phase6-8*, missing_tasks.py, build_matrix.py change, notes, final_paper/).
 - Discussion was not changed in this update. Main text = 3,965 words (limit 4,000; Methods is the place to cut if needed).
+
+## 8. Update 2026-12-18: all sizes filled in (supersedes the regression numbers above)
+
+- Sizes of the seven e-INFRA CZ models were taken from their public Hugging Face checkpoints (safetensors totals;
+  active counts from the model cards where stated): GLM-5.3 753/--, GLM-5.3-Flash 321/18, Qwen3.8-Flash-Next 180/6,
+  DeepSeek V4.1 Flash 763/-- (card says "8B / 16B" active, left blank), Kimi K3.1 Pro 2780/104, Ergo 1106/55,
+  Mistral Medium 3.5 128/128. Mistral Medium 3.5 is dated 2026-04-30 (first OpenRouter listing).
+- Gemma 4 on e-INFRA CZ: the service does not reveal the checkpoint and the model does not know its variant.
+  Greedy outputs on 10 prompts: 3 identical to Gemma 4 31B, none to 26B-A4B or 12B (12B checked on a temporary HF endpoint). Petr decided to treat it
+  as Gemma 4 31B: it is now plotted as >15-40B, included in the <=40B comparison, and the "unverified" wording
+  is gone from the paper (the supplement states how it was identified).
+- New headline values (45 configurations): Spearman date vs log size 0.25; date alone R^2 0.82, size alone 0.21,
+  both 0.88; date +3.10/year (HC3 SE 0.21), size +0.33/doubling (0.07); GLMM +4.26/year, +0.60/doubling.
+  The <=40B medians are now 14.5% (2025, 13 configs) -> 81.3% (2026, 20 configs; was 81.9% without Gemma eInfra).
+  The <=40B sensitivity fit has N 34 (3.30/year). Paper text in final_paper/overleaf-main and overleaf-supplement
+  was updated by hand.
+
+**Correction 2026-12-18:** there is no person called "Kuba". The `kuba-*` job names (Anna's runs against the e-INFRA CZ
+LLM service, images from `hub.cerit.io/anna_molikova`) were misread earlier as a person's name; read "Kuba" in these
+notes as "Anna's e-INFRA CZ runs". Anna Molíková ran both the `kuba-*` (e-INFRA CZ) and `or-*` (OpenRouter) series.
+

@@ -56,13 +56,13 @@ The guard stopped Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B on elapsed tim
 
 The 45 hosted configurations covered all 2,475 possible configuration--task pairs. We counted 8,833 attempts. The verifier graded 8,798, including 764 timeouts of which 38 passed. One further timeout produced no reward and 34 attempts exceeded the context limit. We excluded 351 records classified as infrastructure failures.
 
-The comparison of models with up to 40 billion parameters included 13 configurations dated 2025 and 19 dated 2026. We excluded the unconfirmed e-INFRA Gemma variant from this comparison. The two deployments of Qwen3.8-27B contributed separate observations. DaisyRose-27B is a fine-tuned version of Qwen3.8-27B.
+The comparison of models with up to 40 billion parameters included 13 configurations dated 2025 and 20 dated 2026. The two deployments each of Gemma 4 31B and Qwen3.8-27B contributed separate observations. DaisyRose-27B is a fine-tuned version of Qwen3.8-27B.
 
 The initial four-repeat series comprised ten e-INFRA CZ and four OpenRouter configurations. Other models received up to three further sweeps, prioritised by earlier performance (Table S1). Replacement jobs could revisit the three statistical-genetics tasks, so an individual task can have more observations than the intended number of sweeps.
 
 An unavailable endpoint invalidated the first run of the three new tasks for Mistral Medium 3.5, and we repeated them after the service returned. Provider errors for DeepSeek-V3 reported a combined token limit, and we counted them as context-window failures.
 
-We ran the task containers locally in Docker on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Ollama served the models locally, one trial at a time. We used the Unsloth \texttt{UD-Q4\_K\_M} GGUF file of Inkling 2 Mini with a 32,768-token context and default sampling settings. The registry gives 26.4B total parameters, subject to reconciliation with the local configuration. Figure S3 and Tables S1 and S4 use the original task deadlines. The longer runs revisited selected failures and did not contribute to these estimates. The local Qwen3.8-27B pilot was discontinued and excluded.
+We ran the task containers locally in Docker on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Ollama served the models locally, one trial at a time. We used the Unsloth \texttt{UD-Q4\_K\_M} GGUF file of Inkling 2 Mini with a 32,768-token context and default sampling settings. Its Hugging Face model card gives 26.4B total and 3.4B active parameters. Figure S3 and Tables S1 and S4 use the original task deadlines. The 60-minute reruns of all 13 failed tasks, reported in the main text, did not contribute to these estimates. The local Qwen3.8-27B pilot was discontinued and excluded.
 
 \clearpage
 \subsection{Reproducing the results}
@@ -102,7 +102,7 @@ harbor run --path tasks/gtf-to-bed --agent terminus-2 -m "$MODEL"
 \end{verbatim}}
 Inspect the trial's verifier reward and the agent's command history. A reward of zero means the output failed a check. A missing reward requires inspection of the exception before classifying the run. The performance of a new deployment can differ from Table S1 even when its model name matches.
 
-\textbf{Run the full panel.} Table S4 lists the 55 task identifiers. The development manifest lists only 50. At this revision, the assembly and genome-profiling tasks are on a separate development branch. A full rerun also requires the container images, model access and the exact job settings. The complete release archive and access to raw jobs remain pending.
+\textbf{Run the full panel.} Table S4 lists the 55 task identifiers. A full rerun also requires the container images, model access and the exact job settings. The raw job folders of every run are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25400072}).
 
 \clearpage
 \section{Model register}
@@ -121,7 +121,7 @@ ID & Model & Month & Source & Total/active (B) & Tasks & $k$ & Passes/$n$ & \%\\
 \bottomrule\endfoot
 \input{panel}
 \end{longtable}\endgroup
-\noindent Month is a release proxy. L in the source column means first OpenRouter listing, H means Hugging Face repository creation, A denotes the assumed Gemma 4 31B identity and date, and P uses the listing for Qwen3.8-Flash as a proxy for Flash-Next. Dashes denote missing or inapplicable values. Counts in billions are registry estimates. The range $k$ covers counted attempts across observed tasks, $n$ is their sum, and percentages weight each attempt equally.
+\noindent Month is a release proxy. L in the source column means first OpenRouter listing, H means Hugging Face repository creation, and P uses the listing for Qwen3.8-Flash as a proxy for Flash-Next. Dashes denote missing or inapplicable values. Counts in billions are registry estimates. The range $k$ covers counted attempts across observed tasks, $n$ is their sum, and percentages weight each attempt equally.
 
 \medskip
 \noindent\textbf{Table S2. Deployment record by configuration.}
@@ -155,11 +155,11 @@ Each row fits both predictors simultaneously. Entries are slopes with HC3 standa
 \input{sensitivity}
 \end{longtable}\endgroup
 
-The primary fit uses days since 1 July 2024 divided by 365.25 and the base-two logarithm of total parameters. Seven hosted rows lack size estimates, one of which also lacks a release date. The primary fit includes the provisional size and date for the e-INFRA Gemma alias. In the equal-task analysis, we substituted the sum of task-specific pass proportions for the number of successes and the number of observed tasks for the number of attempts before applying the same half-count correction. The reduced panel removes the e-INFRA deployments of Gemma 4 and Qwen3.8-27B. The size-restricted analysis omits the unidentified Gemma variant. Substituting active for total parameters in the primary fit gave slopes of 3.27 per year and 0.30 per doubling ($R^2=0.82$).
+The primary fit uses days since 1 July 2024 divided by 365.25 and the base-two logarithm of total parameters. Sizes of the e-INFRA CZ models are the parameter counts of the public Hugging Face checkpoints of the same name. We treated the e-INFRA CZ Gemma alias as Gemma 4 31B because, at temperature zero, its outputs closely matched those of the public 31B checkpoint and differed from those of Gemma 4 26B-A4B. In the equal-task analysis, we substituted the sum of task-specific pass proportions for the number of successes and the number of observed tasks for the number of attempts before applying the same half-count correction. The reduced panel removes the e-INFRA deployments of Gemma 4 and Qwen3.8-27B. Substituting active for total parameters gave slopes of 3.38 per year and 0.31 per doubling ($R^2=0.86$) for the 43 configurations with a published active count.
 
 \subsection{Trial-level and task-level models}
 
-For the 7,293 attempts from 38 configurations with both predictors, let $Z_{ijr}$ indicate a pass on attempt $r$ of task $j$ by configuration $i$. With $x_i=\log_2 P_i$, we used
+For the 8,833 attempts from the 45 hosted configurations, let $Z_{ijr}$ indicate a pass on attempt $r$ of task $j$ by configuration $i$. With $x_i=\log_2 P_i$, we used
 \begin{equation}
 \begin{aligned}
  Z_{ijr}\mid u_i,v_j &\sim \mathrm{Bernoulli}(\pi_{ij}),\\
@@ -167,7 +167,7 @@ For the 7,293 attempts from 38 configurations with both predictors, let $Z_{ijr}
  u_i &\sim N(0,\sigma_u^2),\qquad v_j\sim N(0,\sigma_v^2).
 \end{aligned}
 \end{equation}
-The bars denote trial-weighted means. The independent random intercepts account for differences among configurations and among tasks. Variational Bayes estimation in \texttt{statsmodels} gave posterior means of 4.51 per year and 0.81 per doubling (approximate posterior standard deviations 0.08 and 0.03). These conditional slopes differ in interpretation from the regression of configuration-level log odds. The approximation can understate uncertainty.
+The bars denote trial-weighted means. The independent random intercepts account for differences among configurations and among tasks. Variational Bayes estimation in \texttt{statsmodels} gave posterior means of 4.26 per year and 0.60 per doubling (approximate posterior standard deviations 0.07 and 0.02). These conditional slopes differ in interpretation from the regression of configuration-level log odds. The approximation can understate uncertainty.
 
 \clearpage
 \subsection{Estimating task parameters and scoring configurations}

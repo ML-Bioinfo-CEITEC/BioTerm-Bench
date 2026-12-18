@@ -3,53 +3,53 @@
 Included models: 45 (without phase-5 experimental models); trials counted: 8833.
 
 ## Regression on release date and size
-Models with known size and date: 38 (of 44 included; large eInfra models without a public size are left out).
-Spearman correlation of years and log2(total params) across these models: -0.07
+Models with known size and date: 45 (of 45 included; models without a date or size are left out).
+Spearman correlation of years and log2(total params) across these models: 0.25
 
-### Model-level OLS on empirical logit of pass rate (n = 38 models, HC3 SEs): ~ years  [date only]
-R^2=0.78
-
-| term | coef (logit) | SE | p |
-|---|---|---|---|
-| const | -4.582 | 0.486 | 4.3e-21 |
-| years | 3.033 | 0.298 | 2.9e-24 |
-
-### Model-level OLS on empirical logit of pass rate (n = 38 models, HC3 SEs): ~ log2_params  [size only]
-R^2=0.00
-
-| term | coef (logit) | SE | p |
-|---|---|---|---|
-| const | -0.442 | 2.046 | 0.83 |
-| log2_params | 0.047 | 0.413 | 0.91 |
-
-### Model-level OLS on empirical logit of pass rate (n = 38 models, HC3 SEs): ~ years + log2_params  [date + size]
-R^2=0.86
-
-| term | coef (logit) | SE | p |
-|---|---|---|---|
-| const | -7.901 | 1.067 | 1.3e-13 |
-| years | 3.307 | 0.228 | 1.2e-47 |
-| log2_params | 0.602 | 0.212 | 0.0044 |
-
-### Model-level OLS on empirical logit of pass rate (n = 38 models, HC3 SEs): ~ years + log2_active  [date + active size]
+### Model-level OLS on empirical logit of pass rate (n = 45 models, HC3 SEs): ~ years  [date only]
 R^2=0.82
 
 | term | coef (logit) | SE | p |
 |---|---|---|---|
-| const | -5.980 | 0.609 | 9.2e-23 |
-| years | 3.273 | 0.250 | 2.7e-39 |
-| log2_active | 0.302 | 0.104 | 0.0035 |
+| const | -4.831 | 0.472 | 1.5e-24 |
+| years | 3.317 | 0.275 | 1.3e-33 |
+
+### Model-level OLS on empirical logit of pass rate (n = 45 models, HC3 SEs): ~ log2_params  [size only]
+R^2=0.21
+
+| term | coef (logit) | SE | p |
+|---|---|---|---|
+| const | -2.825 | 0.944 | 0.0028 |
+| log2_params | 0.571 | 0.154 | 0.0002 |
+
+### Model-level OLS on empirical logit of pass rate (n = 45 models, HC3 SEs): ~ years + log2_params  [date + size]
+R^2=0.88
+
+| term | coef (logit) | SE | p |
+|---|---|---|---|
+| const | -6.333 | 0.446 | 1e-45 |
+| years | 3.098 | 0.210 | 1.9e-49 |
+| log2_params | 0.334 | 0.069 | 1.2e-06 |
+
+### Model-level OLS on empirical logit of pass rate (n = 43 models, HC3 SEs): ~ years + log2_active  [date + active size]
+R^2=0.86
+
+| term | coef (logit) | SE | p |
+|---|---|---|---|
+| const | -6.123 | 0.480 | 3.2e-37 |
+| years | 3.382 | 0.218 | 3.8e-54 |
+| log2_active | 0.314 | 0.079 | 7e-05 |
 
 ### Trial-level Bayesian binomial GLMM (variational Bayes): y ~ years + log2(params) + (1|task) + (1|model)
-N trials = 7293, models = 38, tasks = 55
+N trials = 8833, models = 45, tasks = 55
 
 | term | posterior mean | posterior SD |
 |---|---|---|
-| Intercept | 0.196 | 0.038 |
-| years_c | 4.511 | 0.075 |
-| size_c | 0.809 | 0.031 |
-| SD of random effect: task | 1.797 | (log-SD sd 0.094) |
-| SD of random effect: model | 1.171 | (log-SD sd 0.114) |
+| Intercept | 1.046 | 0.036 |
+| years_c | 4.262 | 0.071 |
+| size_c | 0.598 | 0.024 |
+| SD of random effect: task | 1.736 | (log-SD sd 0.094) |
+| SD of random effect: model | 1.087 | (log-SD sd 0.105) |
 
 Interpretation: `years_c` is the change in log-odds of passing a task per year of release date at fixed size; `size_c` the change per doubling of total parameters at fixed date.
 

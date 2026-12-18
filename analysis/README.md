@@ -56,14 +56,14 @@ timing block. Jobs stopped by a cap have no `finished_at`; copy those by name wi
 configurations plus most 2026 models; at least 3 on average for 37; about 2 for Qwen2.5-72B, Llama 3.3 70B, Gemma 3 27B,
 Mistral Small 3.1 and Magistral. Repeat attempts come from phases 6-8 (`notes/phase6-status-2026-12-14.md`).
 
-Among the 38 models with a known size, release date and log2(size) are almost uncorrelated (Spearman −0.07). That is the reason the older large models (Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3) and Gemma 4 12B were added.
+All 45 included models now have a size and a date (2026-12-18: sizes of the seven e-INFRA CZ models taken from the public Hugging Face checkpoints of the same name, Mistral Medium 3.5 dated by its first OpenRouter listing). Release date and log2(size) are weakly correlated (Spearman 0.25). Before that update (38 models) they were almost uncorrelated (−0.07), which is the reason the older large models (Qwen2.5-72B, Llama 3.3 70B, DeepSeek-V3) and Gemma 4 12B were added.
 
 | Analysis | Release date (per year) | Size (per doubling of total params) |
 |---|---|---|
-| Model-level OLS on empirical logit (n = 38, HC3) | +3.31 logit, SE 0.23 | +0.60, SE 0.21 (R² 0.86) |
-| Trial-level Bayesian binomial GLMM, random task + model | +4.51 logit, posterior SD 0.08 | +0.81, SD 0.03 |
+| Model-level OLS on empirical logit (n = 45, HC3) | +3.10 logit, SE 0.21 | +0.33, SE 0.07 (R² 0.88) |
+| Trial-level Bayesian binomial GLMM, random task + model | +4.26 logit, posterior SD 0.07 | +0.60, SD 0.02 |
 
-- Date alone R² 0.78; size alone explains nothing (R² < 0.01), because the old models are large and the new ones mid-size.
+- Date alone R² 0.82; size alone R² 0.21. Size alone is weaker than date because the old models are large and many new ones mid-size.
 - **Conclusion:** release date dominates; at a fixed date, larger is better.
 
 **2PL IRT:** the 3 new stat-genetics tasks are among the harder items.

@@ -19,7 +19,7 @@ qwen3.5-27b,Qwen3.5-27B,included,2026-02-25,medium,27,hf-router,overnight,55,,22
 qwen3.5-35b-a3b,Qwen3.5-35B-A3B,included,2026-02-25,medium,35,hf-router,overnight,55,,222,4,5,4.04,0.7568,0.6963,0.8085,0.7609,0.7885,0.2857,14,4,0,16,1.05,
 qwen3.5-9b,Qwen3.5-9B,included,2026-03-10,small,9.7,hf-router,overnight,55,,222,4,5,4.04,0.518,0.4525,0.5829,0.5227,0.5529,0.0,14,41,0,57,4.24,
 gemma-4-31b,Gemma 4 31B,included,2026-04-02,medium,31,hf-router,overnight,55,,223,4,5,4.05,0.8027,0.7455,0.8496,0.8082,0.8317,0.4,15,0,0,4,0.92,
-gemma-4-einfra,Gemma 4 (eInfra),included,2026-04-02,medium,31,einfra,kuba,55,,220,4,4,4.0,0.7182,0.6554,0.7735,0.7182,0.7452,0.25,12,0,0,0,1.19,eInfra alias gemma4; variant not confirmed (assumed 31B) - check with Kuba
+gemma-4-einfra,Gemma 4 (eInfra),included,2026-04-02,medium,31,einfra,kuba,55,,220,4,4,4.0,0.7182,0.6554,0.7735,0.7182,0.7452,0.25,12,0,0,0,1.19,eInfra alias gemma4 = Gemma 4 31B: identified 2026-12-18 by greedy-output comparison with google/gemma-4-31B-it (matches) and gemma-4-26B-A4B-it (differs); date = Gemma 4 31B OpenRouter listing
 gemma-4-26b-a4b,Gemma 4 26B-A4B,included,2026-04-03,medium,26,hf-router,overnight,55,,222,4,5,4.04,0.8063,0.7493,0.8529,0.8091,0.8317,0.4286,14,2,0,7,0.95,
 qwen3.6-27b,Qwen3.6-27B,included,2026-04-27,medium,27,hf-router,overnight,55,,222,4,5,4.04,0.9459,0.9079,0.9688,0.9464,0.9471,0.9286,14,8,0,20,1.2,
 qwen3.6-35b-a3b,Qwen3.6-35B-A3B,included,2026-04-27,medium,35,hf-router,overnight,55,,221,4,5,4.02,0.819,0.7629,0.8642,0.8218,0.8413,0.4615,13,8,0,35,1.25,
@@ -28,18 +28,18 @@ muse-glimmer-30b,Muse Glimmer 30B,included,2026-08-09,medium,30,openrouter,anna,
 nemotron-3.5-lightning,Nemotron 3.5 Lightning 30B-A3B,included,2026-08-11,medium,30,hf-router,overnight,55,,221,4,5,4.02,0.6652,0.6006,0.7241,0.6673,0.689,0.25,12,7,0,11,0.66,DeepInfra for base run; CoreWeave for fills and attempt 2 (DeepInfra dropped it)
 qwen3.8-27b-or,Qwen3.8-27B (OpenRouter),included,2026-08-14,medium,27,openrouter,anna,55,,220,4,4,4.0,0.9273,0.8851,0.9547,0.9273,0.9327,0.8333,12,8,0,0,1.11,
 qwen3.8-27b-einfra,Qwen3.8-27B (eInfra),included,2026-08-14,medium,27,einfra,kuba,55,,220,4,4,4.0,0.9591,0.9241,0.9783,0.9591,0.9615,0.9167,12,6,0,0,1.17,same weights as qwen3.8-27b-or; second route
-glm-5.3,GLM-5.3,included,2026-08-18,large,,einfra,kuba,55,,220,4,4,4.0,0.9545,0.9184,0.9751,0.9545,0.9567,0.9167,12,11,0,1,2.43,size not public here - check
-glm-5.3-flash,GLM-5.3-Flash,included,2026-08-26,large,,einfra,kuba,55,,220,4,4,4.0,0.9545,0.9184,0.9751,0.9545,0.9615,0.8333,12,6,0,1,1.17,size not public here - check
-qwen3.8-flash-next,Qwen3.8-Flash-Next,included,2026-08-26,large,,einfra,kuba,55,,220,4,4,4.0,0.9636,0.9299,0.9815,0.9636,0.9615,1.0,12,6,0,0,1.21,date = OpenRouter qwen3.8-flash listing (proxy); size unknown - check
+glm-5.3,GLM-5.3,included,2026-08-18,large,753,einfra,kuba,55,,220,4,4,4.0,0.9545,0.9184,0.9751,0.9545,0.9567,0.9167,12,11,0,1,2.43,size: HF zai-org/GLM-5.3 safetensors total 753.3B (2026-12-18); card gives no active count
+glm-5.3-flash,GLM-5.3-Flash,included,2026-08-26,large,321,einfra,kuba,55,,220,4,4,4.0,0.9545,0.9184,0.9751,0.9545,0.9615,0.8333,12,6,0,1,1.17,"size: HF zai-org/GLM-5.3-Flash safetensors total 321.3B; card: 320B total, 18B active (2026-12-18)"
+qwen3.8-flash-next,Qwen3.8-Flash-Next,included,2026-08-26,large,180,einfra,kuba,55,,220,4,4,4.0,0.9636,0.9299,0.9815,0.9636,0.9615,1.0,12,6,0,0,1.21,"date = OpenRouter qwen3.8-flash listing (proxy); size: HF Qwen/Qwen3.8-Flash-Next safetensors total 180.0B; card: 125B + 51B n-gram embedding + 4B MTP, 6B activated (2026-12-18)"
 granite-4.2-8b,Granite 4.2 8B,included,2026-08-31,small,8.8,hf-router,overnight,55,,217,2,4,3.95,0.7281,0.6653,0.783,0.7182,0.7596,0.0,9,13,0,25,4.18,
-deepseek-v4.1-flash,DeepSeek V4.1 Flash,included,2026-09-10,large,,einfra,kuba,55,,220,4,4,4.0,0.9636,0.9299,0.9815,0.9636,0.9615,1.0,12,7,0,0,1.88,size not public here - check
-kimi-k3.1-pro,Kimi K3.1 Pro,included,2026-10-23,large,,einfra,kuba,55,,220,4,4,4.0,0.9818,0.9542,0.9929,0.9818,0.9808,1.0,12,9,0,2,6.66,
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,included,2026-09-10,large,763,einfra,kuba,55,,220,4,4,4.0,0.9636,0.9299,0.9815,0.9636,0.9615,1.0,12,7,0,0,1.88,"size: HF deepseek-ai/DeepSeek-V4.1-Flash safetensors total 763.2B; card: 552B backbone + 196B Engram memory, activated 8B/16B (ambiguous, left blank) (2026-12-18)"
+kimi-k3.1-pro,Kimi K3.1 Pro,included,2026-10-23,large,2780,einfra,kuba,55,,220,4,4,4.0,0.9818,0.9542,0.9929,0.9818,0.9808,1.0,12,9,0,2,6.66,"size: HF moonshotai/Kimi-K3.1-Pro safetensors total 2780.1B; card: 2.8T total, 104B activated (2026-12-18)"
 inkling-2-mini,Inkling 2 Mini,included,2026-11-21,medium,26.4,openrouter,anna,55,,220,4,4,4.0,0.9045,0.8585,0.9367,0.9045,0.9087,0.8333,12,8,0,0,0.83,
 daisyrose-27b,DaisyRose-27B,included,2026-11-21,medium,27,hf-router,overnight,55,,223,4,5,4.05,0.9462,0.9083,0.969,0.9464,0.9471,0.9333,15,8,0,10,1.37,RL fine-tune of Qwen3.8-27B
-ergo,Ergo,included,2026-12-01,large,,einfra,kuba,55,,220,4,4,4.0,0.9864,0.9607,0.9954,0.9864,0.9904,0.9167,12,1,0,0,0.88,
+ergo,Ergo,included,2026-12-01,large,1106,einfra,kuba,55,,220,4,4,4.0,0.9864,0.9607,0.9954,0.9864,0.9904,0.9167,12,1,0,0,0.88,"size: HF Amazon-FMR/Ergo safetensors total 1105.6B; card: 1.1T total, 55B active (2026-12-18)"
 flint-v1.1,Flint v1.1,included,2026-12-02,medium,39.8,hf-endpoint,phase2,55,,220,4,4,4.0,0.85,0.7968,0.8912,0.85,0.8606,0.6667,12,18,0,3,1.68,self-hosted SGLang kit on HF H200; replaces Anna's free-tier OpenRouter run
 qwen4-35b-a3b,Qwen4-35B-A3B,included,2026-12-04,medium,35,openrouter,anna,55,,220,4,4,4.0,0.9545,0.9184,0.9751,0.9545,0.9567,0.9167,12,10,0,0,1.14,
-mistral-medium-3.5,Mistral Medium 3.5,included,,large,,einfra,kuba,55,,220,4,4,4.0,0.8955,0.848,0.9293,0.8955,0.899,0.8333,12,19,0,0,3.09,3 new tasks run 2026-12-14 on eInfra (k=4) after the 2026-12-12 outage; the 2026-12-12 attempt is invalid (endpoint down)
+mistral-medium-3.5,Mistral Medium 3.5,included,2026-04-30,large,128,einfra,kuba,55,,220,4,4,4.0,0.8955,0.848,0.9293,0.8955,0.899,0.8333,12,19,0,0,3.09,"size: HF mistralai/Mistral-Medium-3.5-128B safetensors total 127.7B, dense; date: first OpenRouter listing mistralai/mistral-medium-3-5 (2026-12-18). 3 new tasks run 2026-12-14 on eInfra (k=4) after the 2026-12-12 outage; the 2026-12-12 attempt is invalid (endpoint down)"
 qwen2.5-72b,Qwen2.5-72B-Instruct,included,2024-09-19,large,72.7,hf-router,phase4,55,,110,2,2,2.0,0.1,0.0568,0.1702,0.1,0.1058,0.0,6,14,21,0,3.13,"added 2026-12-13 (older large); DeepInfra 32k ctx, max_tokens 8192; context overflow counted as fail"
 llama-3.3-70b,Llama 3.3 70B,included,2024-12-06,large,70.6,hf-router,phase4,55,,110,2,2,2.0,0.0273,0.0093,0.0771,0.0273,0.0288,0.0,6,6,0,0,2.15,added 2026-12-13 (older large)
 deepseek-v3,DeepSeek-V3,included,2024-12-26,large,671,hf-router,phase4,55,,219,3,4,3.98,0.1872,0.1411,0.2441,0.1864,0.1971,0.0,11,6,13,2,1.59,added 2026-12-13 (older large)

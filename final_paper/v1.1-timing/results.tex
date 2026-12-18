@@ -1,8 +1,8 @@
 \section{Materials and methods}
 
 \subsection{What constitutes a completed task?}
-
-BioTerm-Bench comprises 55 separately graded tasks. Harbor 0.25.0 is the software that starts a fresh Linux environment for each trial, supplies the instructions and input files, and calls the verifier at the end. Terminus-2 connects the language model to that environment. It sends commands to the shell and returns their output to the model, which can inspect data, write scripts and correct errors within the time limit. The verifier then compares the files left by the agent with task-specific expectations. This design adapts the interactive approach of Terminal-Bench \citep{terminal} to bioinformatics.
+BioTerm-Bench adapts the interactive approach of Terminal-Bench \citep{terminal} to bioinformatics and comprises 55 separately graded tasks.
+Using Harbor 0.25.0, an open-source framework for running agent evaluations, we start a fresh Linux environment for each trial, supply the instructions and input files, and call the verifier at the end.  We connect the language model to this environment with Terminus-2, the reference agent of Terminal-Bench. The agent sends commands to the shell and returns their output to the model, which can inspect data, write scripts, and correct errors within the time limit. The verifier then compares the files left by the agent with task-specific expectations. 
 
 For the exon example, the input is a chromosome 22 annotation in Gene Transfer Format (GTF). The output must contain one BED record for every exon, retaining duplicate records, gene identifiers and strand. GTF counts the first base as one and includes both ends. BED counts from zero and excludes the right endpoint. A correct conversion therefore subtracts one from each start and leaves the end unchanged. The verifier checks the sorted records against the reference. The supplement gives a command to run this example without a model.
 
@@ -30,7 +30,7 @@ We generated synthetic genotypes and phenotypes with fixed random seeds. We scre
 
 We conducted the experiments in November and December 2026 using the CERIT-SC Kubernetes cluster at Masaryk University in Brno, Czechia. For each hosted trial, the agent ran the bioinformatics commands in a fresh container on the cluster. To obtain the model's next command, the agent sent the task instructions and terminal output to an OpenAI-compatible API endpoint. This common interface let us use the same agent regardless of where the model ran.
 
-We accessed the models in three ways. Each combination of a model and a service counted as one configuration. For example, we evaluated Qwen3.8-27B through both e-INFRA CZ and OpenRouter, so it contributed two of the 45 hosted configurations.
+Each combination of a model and a service counted as one configuration. We accessed the models in three ways:
 
 \noindent\textbf{National LLM service.} For 10 configurations, we used the national LLM service that CERIT-SC operates for the Czech academic community as part of e-INFRA CZ \citep{einfra2026}.
 
@@ -38,17 +38,17 @@ We accessed the models in three ways. Each combination of a model and a service 
 
 \noindent\textbf{Our own deployments.} For the remaining eight configurations, we used Hugging Face Inference Endpoints to start a model server on a dedicated GPU selected for each model. This allowed us to include older models for which we could no longer find a provider.
 
-We included older large models alongside recent small models to help distinguish the effects of model size and release date. We approximated release dates using the first OpenRouter listing or the creation date of the model's Hugging Face repository. We measured size by the total number of parameters, including those inactive for a given token in mixture-of-experts models. We grouped models with up to 40 billion parameters (40B) together for descriptive comparisons. Whether a model fits on a particular machine also depends on numerical precision, context length and software.
+We included older large models alongside recent small models to help distinguish the effects of model size and release date. We approximated release dates using the first OpenRouter listing or the creation date of the model's Hugging Face repository. We measured size by the total number of parameters, including those inactive for a given token in mixture-of-experts models. For models served by e-INFRA CZ, we took sizes from the public Hugging Face checkpoints of the same name. We grouped models with up to 40 billion parameters (40B) together for descriptive comparisons. Whether a model fits on a particular machine also depends on numerical precision, context length and software.
 
 Time limits were 10, 15 or 20 minutes per task. We scheduled four attempts per task for the initial 14 configurations and added repeats in stages for the others. Supplementary Tables~S1 and S2 give the number of attempts and the computing resources used for each model.
 
-To test whether a bioinformatics agent could complete routine analyses on a laptop, we ran a four-bit version of Inkling 2 Mini on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Both the language model and the bioinformatics tools ran locally. To allow for slower inference, we extended the time limit to 60 minutes when rerunning tasks that Inkling 2 Mini had failed under the standard time limits.
+To test whether a bioinformatics agent could complete routine analyses on a laptop, we ran a four-bit version of Inkling 2 Mini on a MacBook Air with an Apple M4 chip and 32 GB of unified memory. Both the language model and the bioinformatics tools ran locally. To allow for slower inference, tasks not completed within the standard time limit were run once more with a 60-minute limit.
 
 \subsection{Scoring and exclusions}
 
 The primary outcome for each configuration was the fraction of counted attempts that passed. Each attempt contributed once, including repeats. To assess repeatability separately, we restricted an exploratory analysis to configurations with exactly four counted attempts on every task. For each configuration and task we counted successes across the four attempts. Each verifier returned a binary reward. A timeout stopped further work, but the verifier could still accept files written before the deadline. We counted timeouts without a reward and recognised context-window overflows as failures. We excluded infrastructure errors and reran affected tasks where possible.
 
-We capped costs for selected sweeps using token charges or elapsed accelerator time. The guard stopped Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B on runtime and Ministral 3B, 8B and 14B and Llama 4 Scout on excessive token use. We excluded models stopped on their first sweep but retained completed trials from interrupted later sweeps. We excluded Nemotron 3 Nano 4B because of a serving error. Rate limits led us to replace and exclude the original OpenRouter runs of Qwen3-32B and free-tier Flint v1.1. The supplement details the allowances, exceptions and route changes.
+We capped costs for selected sweeps using token charges or elapsed accelerator time. The guard stopped Qwen3-4B-Instruct-2507, Qwen3-8B and Qwen3.5-4B on runtime and Ministral 3B, 8B and 14B and Llama 4 Scout on excessive token use. We excluded models stopped on their first sweep but retained completed trials from interrupted later sweeps. The supplement details the allowances, exceptions and route changes.
 
 \subsection{Statistical analysis}
 
@@ -76,21 +76,21 @@ We estimated task parameters by penalised marginal maximum likelihood, integrati
 
 \subsection{Smaller models made rapid progress from 2025 to 2026}
 
-Among models with up to 40 billion parameters, the median pass rate rose from 14.5\% for 2025 releases to 81.9\% for 2026 releases (Figure~\ref{fig:date}). Even the best-performing model in this size range in 2025 would have ranked below the median in 2026.
+Among models with up to 40 billion parameters, the median pass rate rose from 14.5\% for 2025 releases to 81.3\% for 2026 releases (Figure~\ref{fig:date}). Even the best-performing model in this size range in 2025 would have ranked below the median in 2026.
 
 The change was apparent within months. Devstral Small 2, released in December 2025, passed more than three times as often as its July predecessor despite being almost the same size. In 2026, Qwen3.8-27B passed 95.9\% of attempts on e-INFRA CZ and 92.7\% on OpenRouter (Supplementary Table~S1).
 
 \subsection{Release date explained more variation than parameter count}
 
-For the 38 configurations with both predictors recorded, release date and log size were weakly correlated (Spearman $\rho=-0.07$). Date alone explained 78\% of the between-configuration variation in empirical log odds. Size alone explained less than 1\%. Together they explained 86\%. At fixed size, a year later on the release calendar corresponded to an increase of 3.31 log-odds units (HC3 standard error 0.23). At fixed date, doubling size corresponded to an increase of 0.60 (0.21).
+Across the 45 hosted configurations, release date and log size were weakly correlated (Spearman $\rho=0.25$). Date alone explained 82\% of the between-configuration variation in empirical log odds. Size alone explained 21\%. Together they explained 88\%. At fixed size, a year later on the release calendar corresponded to an increase of 3.10 log-odds units (HC3 standard error 0.21). At fixed date, doubling size corresponded to an increase of 0.33 (0.07).
 
-Weighting tasks equally within each configuration gave estimates of 3.10 per year and 0.54 per doubling. Removing the unconfirmed Gemma deployment and one of the two Qwen3.8-27B deployments gave 3.25 and 0.60, respectively. The association with date also persisted within the group at or below 40B (3.30 per year). The trial-level analysis gave the same direction for both predictors. The apparently weak association with size alone reflects the composition of this panel. It includes large early models with low scores alongside smaller recent models with high scores. Comparing configurations of similar date revealed a positive association with size.
+Weighting tasks equally within each configuration gave estimates of 2.92 per year and 0.30 per doubling. Removing the duplicate e-INFRA CZ deployments of Gemma 4 31B and Qwen3.8-27B gave 3.05 and 0.35, respectively. The association with date also persisted within the group at or below 40B (3.30 per year). The trial-level analysis gave the same direction for both predictors. The association with size alone was weaker than that with date because the panel includes large early models with low scores alongside smaller recent models with high scores. Comparing configurations of similar date revealed a positive association with size.
 
 \subsection{The most difficult tasks required inference from reads or assemblies}
 
 Only 4/157 attempts recovered the requested genome properties from $k$-mer spectra, and 23/159 identified the structural differences between an assembly and a reference. These tasks had the highest fitted difficulties ($b=3.76$ and $2.41$, Supplementary Figure~S1). Time limits were frequently reached on both tasks, in 77 and 69 attempts, respectively.
 
-The three statistical-genetics tasks ranked third, sixth and eighth by fitted difficulty. The adjusted GWAS passed in 60/172 attempts ($b=1.26$), polygenic scoring in 76/178 ($b=0.78$) and reference projection in 79/175 ($b=0.68$). Across these tasks, configurations dated before 2026 passed 8/189 attempts compared with 197/324 for those dated 2026. These pooled counts give more weight to configurations with more attempts. Even a high overall score could mask difficulty on these tasks. Granite 4.2 8B passed 158 of 208 attempts on the other tasks but none of its nine counted statistical-genetics attempts.
+The three statistical-genetics tasks ranked third, sixth and eighth by fitted difficulty. The adjusted GWAS passed in 60/172 attempts ($b=1.26$), polygenic scoring in 76/178 ($b=0.78$) and reference projection in 79/175 ($b=0.68$). Across these tasks, configurations dated before 2026 passed 8/189 attempts compared with 207/336 for those dated 2026. These pooled counts give more weight to configurations with more attempts. Even a high overall score could mask difficulty on these tasks. Granite 4.2 8B passed 158 of 208 attempts on the other tasks but none of its nine counted statistical-genetics attempts.
 
 In an exploratory analysis, we examined where the eight hosted configurations with overall pass rates above 95\% still failed. Across 1,760 counted attempts, they failed 62 times. Genome profiling accounted for 28 failures in 32 attempts and structural variant detection for 10 in 32. Together, these two tasks accounted for 38 of 62 failures (61\%). By contrast, the same configurations passed 30 of 32 GWAS attempts. Each of these eight configurations contributed four attempts per task.
 
@@ -112,4 +112,4 @@ Among the 42 configurations with at least five passes, higher pass rates were we
 
 \subsection{Routine analyses on a laptop}
 
-Running entirely on the laptop, the agent with Inkling 2 Mini completed 42 of the 55 tasks within the standard time limits (Supplementary Figure~S3 and Table~S4). It correctly identified Mendelian violations in a trio, summarised alignment coverage and computed a batch-adjusted differential expression contrast. All three statistical genetics tasks initially timed out without passing. After one retry of up to 60 minutes on each failed task, the agent had completed 48 of 55 tasks, including reference projection.
+Running entirely on the laptop, the agent with Inkling 2 Mini completed 48 of the 55 tasks. It correctly identified Mendelian violations in a trio, summarised alignment coverage, computed a batch-adjusted differential expression contrast and projected study samples onto reference principal components.

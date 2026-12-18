@@ -59,15 +59,16 @@ def label(ax, x, y, name, dx, dy):
 def plot_date(panel):
     fig, ax = axes()
     data = panel.dropna(subset=["release_date"]).copy()
-    data.loc["gemma-4-einfra", "params_total_b"] = np.nan
     size = data.params_total_b
     for keep, colour, marker, name in [
         (size.le(15), TEAL, "D", "≤15B"),
         (size.gt(15) & size.le(40), BLUE, "o", ">15–40B"),
-        (size.gt(40), ORANGE, "^", ">40B"),
-        (size.isna(), "#79678d", "s", "Unverified size"),
+        (size.gt(40) & size.le(200), ORANGE, "^", ">40–200B"),
+        (size.gt(200), "#79678d", "s", ">200B"),
     ]:
         d = data[keep]
+        if d.empty:
+            continue
         ax.scatter(
             d.release_date,
             d.rate,
@@ -328,7 +329,7 @@ def sensitivity(panel, cells, trials):
     d = panel.dropna(subset=["release_date", "params_total_b"]).copy()
     d["years"] = (d.release_date - pd.Timestamp("2024-07-01")).dt.days / 365.25
     d["bits"] = np.log2(d.params_total_b)
-    small = d[d.params_total_b.le(40)].drop("gemma-4-einfra")
+    small = d[d.params_total_b.le(40)]
     print(
         small.groupby(small.release_date.dt.year).rate.agg(
             ["size", "median", "max", lambda v: v.ge(0.9).sum()]
@@ -351,7 +352,7 @@ def sensitivity(panel, cells, trials):
             "Omit two potentially redundant deployments",
             d.drop(["gemma-4-einfra", "qwen3.8-27b-einfra"]),
         ),
-        (r"At most 40B, omitting unconfirmed variant", small),
+        ("At most 40B", small),
     ]:
         y = np.log((f.passes + 0.5) / (f.attempts - f.passes + 0.5))
         fit = sm.OLS(y, sm.add_constant(f[["years", "bits"]])).fit(cov_type="HC3")
@@ -400,7 +401,7 @@ def tables(data):
             p, s = profiles.loc[mid], sources.loc[mid]
             date = r.release_date.strftime("%Y-%m") if pd.notna(r.release_date) else "--"
             size = (
-                f"{r.params_total_b:g}/{s.params_active_b:g}"
+                f"{r.params_total_b:g}/" + (f"{s.params_active_b:g}" if pd.notna(s.params_active_b) else "--")
                 if pd.notna(r.params_total_b)
                 else "--"
             )

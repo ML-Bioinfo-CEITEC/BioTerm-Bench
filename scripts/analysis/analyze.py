@@ -110,14 +110,15 @@ def regressions(ss, cl, ms):
     mk["log2_active"] = np.log2(pd.to_numeric(mk.params_active_b, errors="coerce"))
     k = (mk.pass_rate * mk.attempts).round()
     mk["elogit"] = np.log((k + 0.5) / (mk.attempts - k + 0.5))  # empirical logit per model
-    out.append(f"Models with known size and date: {len(mk)} (of {len(m)} included; large eInfra models without a public size are left out).\n")
+    out.append(f"Models with known size and date: {len(mk)} (of {len(m)} included; models without a date or size are left out).\n")
     out.append(f"Spearman correlation of years and log2(total params) across these models: "
                f"{mk[['years', 'log2_params']].corr(method='spearman').iloc[0, 1]:.2f}\n")
     for cols, name in [(["years"], "date only"), (["log2_params"], "size only"), (["years", "log2_params"], "date + size"),
                        (["years", "log2_active"], "date + active size")]:
-        X = sm.add_constant(mk[cols])
-        r = sm.OLS(mk.elogit, X).fit(cov_type="HC3")  # one observation per model: honest n, robust SEs
-        out.append(f"\n### Model-level OLS on empirical logit of pass rate (n = {len(mk)} models, HC3 SEs): ~ {' + '.join(cols)}  [{name}]\n")
+        sub = mk.dropna(subset=cols)  # active size is missing for a few MoE models
+        X = sm.add_constant(sub[cols])
+        r = sm.OLS(sub.elogit, X).fit(cov_type="HC3")  # one observation per model: honest n, robust SEs
+        out.append(f"\n### Model-level OLS on empirical logit of pass rate (n = {len(sub)} models, HC3 SEs): ~ {' + '.join(cols)}  [{name}]\n")
         out.append(f"R^2={r.rsquared:.2f}\n\n| term | coef (logit) | SE | p |\n|---|---|---|---|\n")
         for t in r.params.index:
             out.append(f"| {t} | {r.params[t]:.3f} | {r.bse[t]:.3f} | {r.pvalues[t]:.2g} |\n")
